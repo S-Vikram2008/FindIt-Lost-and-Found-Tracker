@@ -1,0 +1,101 @@
+
+/* Signup page */
+
+body {
+    background-color: #eef4ff;
+}
+
+/* Sidebar */
+.signup-sidebar {
+    background: linear-gradient(160deg, #0a58ca, #5a32a3);
+}
+
+.signup-brand {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.signup-intro {
+    padding-top: 150px;
+    padding-left: 10px;
+}
+
+.signup-heading {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.signup-description {
+    color: #cfe0ff;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.signup-footer {
+    padding-left: 10px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* Signup form section */
+.signup-form-section {
+    margin-top: 15px;
+    padding-left: 25px;
+    background: linear-gradient(135deg, #eef4ff, #f5efff);
+}
+
+.signup-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.signup-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: #5c636a;
+}
+
+.signup-input {
+    height: 40px;
+    border: 1px solid #ced4da;
+}
+
+.password-progress {
+    height: 10px;
+}
+
+.signup-spinner {
+    width: 20px;
+    height: 20px;
+}
+
+/* Signup modal */
+.signup-modal {
+    border-radius: 50%;
+}
+
+.signup-modal-header {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.signup-modal-message {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1c1b4b;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.signup-modal-submessage {
+    font-size: 17px;
+    color: #5d637a;
+}
+
+.signup-modal-button {
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+}

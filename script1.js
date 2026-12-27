@@ -132,7 +132,7 @@ const Gprovider = document.getElementById('Gprovider');
 
 async function googleprovider() {
 
-    let redirecturl = window.location.origin+'/dashboard.html';
+    let redirecturl = window.location.origin+'FindIt-Lost-and-Found-Tracker/dashboard.html';
     const { data, error } = await supabaseclient.auth.signInWithOAuth({
         provider: 'google',
         options: {

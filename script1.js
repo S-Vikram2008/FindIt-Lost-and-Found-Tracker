@@ -128,28 +128,28 @@ async function authenticate(mail,passwd){
 
 
 const modal = new bootstrap.Modal(msgmodal);
+const Gprovider = document.getElementById('Gprovider');
 
-const Gprovider=document.getElementById('Gprovider');
-let redirecturl = window.location.origin + '/dashboard.html';
+async function googleprovider() {
 
-const {data,error}=await supabaseclient.auth.signInWithOAuth({
-    provider:'google',
-    options:
-    {
-        redirectTo:redirecturl,
-        queryParams: 
-        {
-            prompt: 'select_account'
+    let redirecturl = window.location.origin;
+    const { data, error } = await supabaseclient.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: redirecturl,
+            queryParams: {
+                prompt: 'select_account'
+            }
         }
-    }
-});
+    });
 
-    if (error){
-        alertmodal(error.message,'❌');
+    if (error) {
+        alertmodal(error.message, '❌');
     }
 }
 
-Gprovider.addEventListener("click",googleprovider);
+Gprovider.addEventListener("click", googleprovider);
+
 
 // Form Validation 
 let email=document.getElementById('email');

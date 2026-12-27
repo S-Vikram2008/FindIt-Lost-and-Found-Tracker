@@ -1,0 +1,277 @@
+
+let results = document.getElementById('results');
+let itemcount = document.getElementById('itemcount');
+let clear = document.getElementById('clear');
+let form = document.getElementById('form');
+
+const url = 'https://cxzdkhugyvuoshqiwgsr.supabase.co';
+const key = 'sb_publishable_Sdg0BsBFtdr_bBYrW4Lk_g_cKKCB13J';
+const supabaseclient = window.supabase.createClient(url, key);
+
+
+async function getUserID() {
+    const { data, error } = await supabaseclient.auth.getUser();
+
+    if (data.user) {
+        return data.user.id;
+    }
+    else {
+        window.location.href = 'signin.html';
+    }
+}
+
+getUserID();
+
+
+function alertmodal(alertmsg, symbol) {
+
+    let main = document.getElementById('main');
+    let modaldiv = document.createElement('div');
+    modaldiv.classList.add('modal', 'fade');
+    modaldiv.setAttribute('tabindex', '-1');
+
+    let dialogdiv = document.createElement('div');
+    dialogdiv.classList.add('modal-dialog', 'modal-dialog-centered');
+
+    let contentdiv = document.createElement('div');
+    contentdiv.classList.add('modal-content');
+    contentdiv.style.borderRadius = "20px";
+
+    let headerdiv = document.createElement('div');
+    headerdiv.classList.add('modal-header');
+    headerdiv.style.fontSize = "40px";
+    headerdiv.style.fontWeight = '700';
+
+    let sign = document.createElement('p');
+    sign.classList.add('mx-auto', 'text-danger');
+    sign.textContent = symbol;
+
+    headerdiv.appendChild(sign);
+
+    let bodydiv = document.createElement('div');
+    bodydiv.classList.add('modal-body');
+
+    let msg = document.createElement('p');
+    msg.classList.add('text-center');
+    msg.textContent = alertmsg;
+
+    let trybtn = document.createElement('button');
+    trybtn.classList.add('btn', 'btn-danger', 'text-white', 'mx-auto', 'd-block', 'w-100');
+    trybtn.style.fontSize = '17px';
+    trybtn.style.borderRadius = '20px';
+    trybtn.style.fontWeight = '700';
+    trybtn.id = 'try-again-alert';
+    trybtn.textContent = 'OK';
+
+    bodydiv.appendChild(msg);
+    bodydiv.appendChild(trybtn);
+
+    contentdiv.appendChild(headerdiv);
+    contentdiv.appendChild(bodydiv);
+
+    dialogdiv.appendChild(contentdiv);
+
+    modaldiv.appendChild(dialogdiv);
+
+    main.appendChild(modaldiv);
+
+    let alertmodal = new bootstrap.Modal(modaldiv);
+    alertmodal.show();
+
+    trybtn.onclick = function () {
+        alertmodal.hide();
+    };
+
+    modaldiv.addEventListener('hidden.bs.modal', function () {
+        alertmodal.dispose();
+        modaldiv.remove();
+    });
+}
+
+
+clear.addEventListener("click", function () {
+    form.reset();
+    displayItems();
+});
+
+
+async function fetchItems() {
+
+    results.innerHTML = '';
+
+    let itemname = document.getElementById('itemname').value.toUpperCase();
+    let itemtype = document.getElementById('itemtype').value.toUpperCase();
+
+    if (itemname.trim() == '' && itemtype.trim() == 'LOST AND FOUND') {
+
+        const { data, error } = await supabaseclient
+            .from('items')
+            .select('item_name,item_type,location,created_at')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            alertmodal("Error in fetching database ...", '❌');
+        }
+        else {
+            return data;
+        }
+
+    }
+    else {
+
+        if (itemname.trim() == '') {
+
+            const { data, error } = await supabaseclient
+                .from('items')
+                .select('item_name,item_type,location,created_at')
+                .eq('item_type', itemtype.toUpperCase());
+
+            if (error) {
+                alertmodal("Error in fetching database ...", '❌');
+            }
+            else {
+                return data;
+            }
+        }
+
+        else if (itemtype.trim() === 'LOST AND FOUND') {
+
+            const { data, error } = await supabaseclient
+                .from('items')
+                .select('item_name,item_type,location,created_at')
+                .ilike('item_name', '%' + itemname + '%');
+
+            if (error) {
+                alertmodal("Error in fetching database ...", '❌');
+            }
+            else {
+                return data;
+            }
+        }
+
+        else {
+
+            const { data, error } = await supabaseclient
+                .from('items')
+                .select('item_name,item_type,location,created_at')
+                .ilike('item_name', '%' + itemname + '%')
+                .eq('item_type', itemtype.toUpperCase());
+
+            if (error) {
+                alertmodal("Error in fetching database ...", '❌');
+            }
+            else {
+                return data;
+            }
+        }
+    }
+}
+
+
+async function displayItems() {
+
+    let items = await fetchItems();
+    itemcount.textContent = items.length;
+
+    if (items) {
+
+        items.forEach(item => {
+
+            let column = document.createElement('div');
+            column.classList.add('col-12', 'col-md-4', 'col-lg-3');
+
+            let card = document.createElement('div');
+            card.classList.add('card', 'p-3', 'mb-3', 'mt-3');
+
+            let cardbody = document.createElement('div');
+            cardbody.classList.add('card-body');
+
+            let badge = document.createElement('div');
+
+            if (item.item_type === 'LOST') {
+                badge.classList.add('badge', 'rounded-pill', 'w-25', 'mb-3', 'text-white');
+                badge.style.backgroundColor = '#dc3545';
+            }
+            else if (item.item_type === 'FOUND') {
+                badge.classList.add('badge', 'rounded-pill', 'w-25', 'mb-3', 'text-white');
+                badge.style.backgroundColor = '#198754';
+            }
+
+            badge.textContent = item.item_type;
+            badge.style.fontFamily = 'Inter';
+            badge.style.fontWeight = '600';
+            badge.style.fontSize = '11px';
+
+            let cardtitle = document.createElement('div');
+            cardtitle.classList.add('card-title');
+            cardtitle.textContent = item.item_name;
+            cardtitle.style.fontSize = '16px';
+            cardtitle.style.fontWeight = '600';
+            cardtitle.style.fontFamily = 'Poppins';
+
+            let locationanddate = document.createElement('div');
+            locationanddate.classList.add('d-flex', 'flex-wrap', 'gap-3');
+
+            let cardlocation = document.createElement('p');
+            cardlocation.textContent = '📍 ' + item.location;
+            cardlocation.style.fontFamily = 'Inter';
+            cardlocation.style.fontWeight = '400';
+            cardlocation.style.fontSize = '13px';
+            cardlocation.style.color = '#64748b';
+
+            let carddate = document.createElement('p');
+            carddate.textContent = '📆 ' + new Date(item.created_at).toLocaleDateString('en-IN');
+            carddate.style.fontFamily = 'Inter';
+            carddate.style.fontWeight = '400';
+            carddate.style.fontSize = '13px';
+            carddate.style.color = '#64748b';
+
+            locationanddate.appendChild(cardlocation);
+            locationanddate.appendChild(carddate);
+
+            let viewbtn = document.createElement('button');
+            viewbtn.classList.add('btn', 'w-100', 'rounded');
+
+            viewbtn.textContent = 'Claim';
+            viewbtn.style.fontFamily = 'Inter';
+            viewbtn.style.fontWeight = '600';
+            viewbtn.style.fontSize = '13px';
+            viewbtn.style.backgroundColor = '#ffe08a';
+            viewbtn.style.Color = '#7a5600';
+            viewbtn.style.borderColor = '#f5b301';
+
+            card.appendChild(badge);
+            card.appendChild(cardtitle);
+            card.append(locationanddate);
+            card.appendChild(viewbtn);
+
+            column.appendChild(card);
+
+            results.appendChild(column);
+
+        });
+    }
+}
+
+
+let searchbtn = document.getElementById('searchbtn');
+
+displayItems();
+
+searchbtn.addEventListener("click", function () {
+    displayItems();
+});
+
+
+logout = document.getElementById('logout');
+
+logout.addEventListener("click", async function () {
+
+    const { error } = await supabaseclient.auth.signOut();
+
+    if (error) {
+        alertmodal("Unable to Log out. Please wait for some time and Try again ...", '❌');
+    }
+
+    window.location.href = 'signin.html';
+});

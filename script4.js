@@ -175,7 +175,7 @@ async function displayItems() {
     itemcount.textContent = items.length;
 
     if (items.length>0) {
-        result.innerHTML='';
+        results.innerHTML='';
 
         items.forEach(item => {
 

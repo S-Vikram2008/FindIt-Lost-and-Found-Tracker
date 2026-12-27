@@ -111,6 +111,7 @@ async function fetchItems() {
 
         if (error) {
             alertmodal("Error in fetching database ...", '❌');
+            return [];
         }
         else {
             return data;
@@ -173,7 +174,8 @@ async function displayItems() {
     let items = await fetchItems();
     itemcount.textContent = items.length;
 
-    if (items) {
+    if (items.length>0) {
+        result.innerHTML='';
 
         items.forEach(item => {
 

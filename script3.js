@@ -2,6 +2,8 @@
 let results = document.getElementById('results');
 let spin = document.getElementById('spin');
 let noitems = document.getElementById('no-items');
+let reportform=document.querySelector('.report-form');
+let reportmodel=document.getElementById('reportmodel');
 
 const url = 'https://cxzdkhugyvuoshqiwgsr.supabase.co';
 const key = 'sb_publishable_Sdg0BsBFtdr_bBYrW4Lk_g_cKKCB13J';
@@ -232,7 +234,8 @@ let cancelbtn = document.getElementById('cancelbtn');
 let reportbtn = document.getElementById('reportbtn');
 
 cancelbtn.addEventListener("click", function () {
-    window.location.href = 'dashboard.html';
+    reportform.reset();
+    bootstrap.Modal.getOrCreateInstance(reportmodel).hide();
 });
 
 
@@ -255,8 +258,10 @@ async function insertRecords(itemName, Category, Description, locate, itemType) 
             alertmodal(error.message, '❌');
         }
         else {
+            reportform.reset();
+            bootstrap.Modal.getOrCreateInstance(reportmodel).hide();
             alertmodal("Item Reported Successfully ", '✅');
-            window.location.href = 'dashboard.html';
+            loadItems();
         }
 
     }

@@ -15,54 +15,54 @@
     <link rel="stylesheet" href="styles2.css">
 </head>
 
-<body id="main">
+<body id="signup-page">
     <div class="container-fluid">
         <div class="row">
 
-            <div class="col-12 col-md-4 vh-100 p-3 d-flex flex-column rounded extracted-style-1">
+            <div class="col-12 col-md-4 vh-100 p-3 d-flex flex-column rounded signup-sidebar">
 
-                <div class="header text-white extracted-style-2">
+                <div class="header text-white signup-brand">
                     FindIt · Lost & Found
                 </div>
 
-                <div class="middle extracted-style-3">
-                    <p class="fw-bold mb-0 text-white extracted-style-4">
+                <div class="middle signup-intro">
+                    <p class="fw-bold mb-0 text-white signup-heading">
                         Lost something?
                     </p>
 
-                    <p class="fw-bold text-white extracted-style-5">
+                    <p class="fw-bold text-white signup-heading">
                         Let’s get it back.
                     </p>
 
-                    <p class="mb-0 extracted-style-6">
+                    <p class="mb-0 signup-description">
                         Report lost items, post what you found,
                     </p>
 
-                    <p class="extracted-style-7">
+                    <p class="signup-description">
                         and connect with the owner safely.
                     </p>
                 </div>
 
-                <div class="footer text-white d-flex align-items-end mt-auto extracted-style-8">
+                <div class="footer text-white d-flex align-items-end mt-auto signup-footer">
                     Your contact details stay private.
                 </div>
 
             </div>
 
-            <div class="col-12 col-md-8 extracted-style-9">
+            <div class="col-12 col-md-8 signup-form-section">
 
-                <p class="mb-0 mt-5 extracted-style-10">
+                <p class="mb-0 mt-5 signup-title">
                     Create your account
                 </p>
 
-                <p class="mt-0 extracted-style-11">
+                <p class="mt-0 signup-subtitle">
                     It takes less than a minute.
                 </p>
 
-                <form id="form" class="mt-5">
+                <form id="signup-form" class="mt-5">
 
                     <label class="form-label">Username</label>
-                    <input id="name" type="text" placeholder="Your name" class="form-control extracted-style-12">
+                    <input id="name" type="text" placeholder="Your name" class="form-control signup-input">
 
                     <p class="form-text text-danger mb-2" hidden id="emptyname">
                         Name field cannot be empty !
@@ -73,34 +73,34 @@
                     </p>
 
                     <label class="form-label">Email address</label>
-                    <input id="email" type="text" placeholder="you@example.com" class="form-control extracted-style-13">
+                    <input id="email" type="text" placeholder="you@example.com" class="form-control signup-input">
 
                     <p class="form-text text-danger mb-2" hidden id="emptyemail">
                         Email ID field cannot be empty !
                     </p>
 
                     <label class="form-label">Password</label>
-                    <input id="pwd" type="password" placeholder="At least 8 characters" class="form-control extracted-style-14">
+                    <input id="pwd" type="password" placeholder="At least 8 characters" class="form-control signup-input">
 
                     <p class="form-text text-danger mb-2" hidden id="emptypwd">
                         Password field cannot be empty !
                     </p>
 
-                    <div class="progress mt-2 extracted-style-15">
+                    <div class="progress mt-2 password-progress">
                         <div class="progress-bar w-0" id="bar"></div>
                     </div>
 
                     <p>Strength : <span id="strength">Weak</span></p>
 
                     <label class="form-label">Confirm Password</label>
-                    <input id="confirmpwd" type="password" placeholder="At least 8 characters" class="form-control extracted-style-16">
+                    <input id="confirmpwd" type="password" placeholder="At least 8 characters" class="form-control signup-input">
 
                     <p id="mismatch" class="text-danger" hidden>
                         Confirm Password does not match !!!
                     </p>
 
-                    <button type="button" class="btn btn-primary w-100 mt-4" id="create">
-                        <div id="spin" class="spinner-border extracted-style-17" hidden></div>
+                    <button type="button" class="btn btn-primary w-100 mt-4 signup-button" id="create">
+                        <div id="spin" class="spinner-border signup-spinner" hidden></div>
                         Create Account
                     </button>
 
@@ -112,23 +112,23 @@
                 </form>
             </div>
 
-            <div id="msgmodal" class="modal fade extracted-style-18" tabindex="-1">
+            <div id="signup-message-modal" class="modal fade signup-modal" tabindex="-1">
 
                 <div class="modal-dialog modal-dialog-centered">
 
                     <div class="modal-content">
 
-                        <div class="modal-header extracted-style-19">
+                        <div class="modal-header signup-modal-header">
                             <p id="sign" class="mx-auto"></p>
                         </div>
 
                         <div class="modal-body">
 
-                            <p class="text-center extracted-style-20" id="modalcontent"></p>
+                            <p class="text-center signup-modal-message" id="modalcontent"></p>
 
-                            <p class="text-center extracted-style-21" id="modalsubcontent"></p>
+                            <p class="text-center signup-modal-submessage" id="modalsubcontent"></p>
 
-                            <button type="text" class="btn btn-success text-white mx-auto d-block w-100 extracted-style-22" id="ongoing"></button>
+                            <button type="button" class="btn btn-success text-white mx-auto d-block w-100 signup-modal-button" id="ongoing"></button>
 
                         </div>
                     </div>

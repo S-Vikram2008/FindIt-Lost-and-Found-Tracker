@@ -132,11 +132,18 @@ const modal = new bootstrap.Modal(msgmodal);
 const Gprovider=document.getElementById('Gprovider');
 
 async function googleprovider(){
+    if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+    redirecturl = 'http://127.0.0.1:5500/dashboard.html';
+    }
+else {
+    redirecturl = 'https://s-vikram2008.github.io/FindIt-Lost-and-Found-Tracker/dashboard.html';
+    }
+    
     const {data,error}=await supabaseclient.auth.signInWithOAuth({
         provider:'google',
         options:
         {
-            redirectTo:'http://127.0.0.1:5500/dashboard.html',
+            redirectTo:redirecturl,
             queryParams: 
             {
                 prompt: 'select_account'

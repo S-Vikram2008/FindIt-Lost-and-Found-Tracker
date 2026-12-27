@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find It - Lost and Found Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon-brasskey.svg">
+    <link rel="stylesheet" href="styles1.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body id="main">
+    <div class="container-fluid ">
+        <div class="row">
+            <div class="col-12 col-md-4 vh-100 p-3 d-flex flex-column rounded" id="leftpanel">
+                <div class="header text-white">
+                    FindIt · Lost & Found
+                </div>
+
+                <div class="middle">
+                    <p class="fw-bold mb-0 text-white" id="description-1">Lost something?</p>
+                    <p class="fw-bold text-white" id="description-2">Let’s get it back.</p>
+                    <p class="mb-0" id="description-3">Report lost items, post what you found,
+                    </p>
+                    <p id="description-4">and connect with the owner safely.</p>
+                </div>
+
+                <div class="footer text-white d-flex align-items-end mt-auto">
+                    Your contact details stay private.
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-8" id="rightcontainer">
+                <p id="welcomemsg">Welcome back</p>
+                <p id="logintxt">Log in to manage your reports.</p>
+                <button type="button" id="Gprovider" class="btn w-100">Continue with Google</button>
+                <p id="useemail" class="text-center">or use your email</p>
+
+                <form method="POST" id="form">
+                    <label class="form-label mb-0" id="form-label">Email ID</label>
+                    <input id="email" type="email" placeholder="you@example.com" class="form-control w-100">
+                    <p class="form-text text-danger mb-0" hidden id="emptyemail">Email ID field cannot be empty ! </p>
+                    <label class="form-label mb-0 mt-3" id="password-label">Password</label>
+                    <input id="pwd" type="password" placeholder="Enter your password" class="form-control w-100">
+                    <p class="form-text text-danger mb-0" hidden id="emptypwd">Password field cannot be empty ! </p>
+                    <div class="d-flex justify-content-between">
+                        <div class="form-check mt-3">
+                            <input type="checkbox" class="form-check-input">
+                            <label class="form-check-label">Remember me </label>
+                        </div>
+                        <a href="#" class="text-decoration-none mt-3">Forgot Password?</a>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 mt-3" id="login"><div class="spinner-border" id="spin" style="width: 20px;height: 20px;" hidden></div> Log in </button>
+                    <p class="text-center">New here? <a href="/signup.html" class="text-decoration-none">Create an account</a></p>
+                </form>
+
+                <div id="msgmodal" class="modal fade" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <p id="sign" class="mx-auto"></p>
+                            </div>
+                            <div class="modal-body">
+                                <p class="text-center" id="modalcontent"></p>
+                                <p class="text-center" id="modalsubcontent"></p>
+
+                                <button type="button" class="btn btn-success text-white mx-auto d-block w-100" id="ongoing"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+
+</html>

@@ -132,7 +132,7 @@ const Gprovider = document.getElementById('Gprovider');
 
 async function googleprovider() {
 
-    let redirecturl = window.location.origin;
+    let redirecturl = window.location.origin+'/dashboard.html';
     const { data, error } = await supabaseclient.auth.signInWithOAuth({
         provider: 'google',
         options: {

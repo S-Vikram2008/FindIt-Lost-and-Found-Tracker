@@ -4,7 +4,7 @@ A beginner-level web application built to help users report, browse, and find lo
 
 FindIt provides a simple platform where users can submit information about lost and found items and browse reported items. The application uses **HTML, CSS, Bootstrap, JavaScript, and Supabase**.
 
-> **Project Status:** Beginner-level project developed for learning and practice. This application is not intended for production use.
+> **Project Status:** Beginner-level project developed for learning and practice. Some features are still under development. This application is not intended for production use.
 
 ---
 
@@ -18,6 +18,8 @@ The project focuses on learning frontend web development, JavaScript functionali
 
 ## ✨ Features
 
+### ✅ Implemented Features
+
 - **User Registration:** Create an account using the signup page.
 - **User Login:** Log in using registered credentials.
 - **Google Authentication:** Google sign-in functionality is included and requires appropriate Supabase and Google OAuth configuration.
@@ -25,9 +27,26 @@ The project focuses on learning frontend web development, JavaScript functionali
 - **Report Items:** Submit reports for lost and found belongings.
 - **Browse Items:** View items reported through the application.
 - **Search Functionality:** Search through available item listings.
+- **Item Filtering:** Filter reported items based on their LOST or FOUND status.
 - **Item Details:** View additional information about reported items.
 - **Responsive Interface:** Uses Bootstrap to provide a responsive layout.
 - **Database Integration:** Uses Supabase to store and retrieve application data.
+- **Dynamic UI:** Uses JavaScript DOM manipulation to generate item cards and interact with Bootstrap components.
+
+### 🚧 Pending Features
+
+The following features are planned for future development:
+
+- **Image Upload:** Allow users to upload images of lost and found belongings.
+- **Remember Me:** Implement a Remember Me option during login.
+- **Forgot Password:** Add password recovery functionality.
+- **Claim Management:** Implement complete claim submission and management using Supabase.
+  - Store submitted claims in the database.
+  - Allow item reporters to view incoming claims.
+  - Allow reporters to accept or reject claim requests.
+  - Associate claims with the corresponding users and reported items.
+
+**Note:** The Claim interface is currently implemented as a UI prototype. The success message is for demonstration purposes; claim requests are not yet stored in the database.
 
 ---
 
@@ -134,38 +153,43 @@ FindIt is a beginner-level project and has several limitations.
 
 Email confirmation is currently not enabled for registration.
 
-- Users can use a test or dummy email address for demonstration purposes.
 - Email ownership is not verified.
-- Users should not use their real personal email address unless they understand this limitation.
 - Account recovery and email-based verification should not be assumed to work.
+- Use test accounts and non-sensitive demonstration data.
 
-### 2. Not a Production-Ready Application
+### 2. Pending Authentication Features
+
+Remember Me and Forgot Password functionality have not yet been implemented.
+
+### 3. Pending Image Upload Functionality
+
+Users cannot currently upload images of lost or found belongings.
+
+### 4. Claim Management Is Incomplete
+
+The claim interface currently displays a demonstration success message. Actual claim submission, database storage, and reporter-side claim management are pending.
+
+### 5. Not a Production-Ready Application
 
 This project was developed primarily for learning purposes.
 
 It has not undergone professional security auditing, extensive testing, or production-level optimization.
 
-### 3. Limited Authentication Features
-
-Authentication functionality depends on the Supabase configuration.
-
-Email confirmation is not enabled, and Google sign-in requires additional provider configuration.
-
-### 4. Database and Security Limitations
+### 6. Database and Security Limitations
 
 The application relies on Supabase database configuration and Row Level Security policies.
 
 Incorrect or incomplete policies may result in unauthorized access or failed database operations. The project should not be used to store sensitive personal information.
 
-### 5. No Guaranteed Recovery of Lost Belongings
+### 7. No Guaranteed Recovery of Lost Belongings
 
 FindIt only provides a platform for reporting and browsing items. It cannot guarantee that a lost item will be found or returned to its owner.
 
-### 6. Limited Testing
+### 8. Limited Testing
 
 The application has been developed and tested as a learning project. It may contain bugs, unexpected behavior, or compatibility issues.
 
-### 7. No Dedicated Backend Server
+### 9. No Dedicated Backend Server
 
 The application uses Supabase directly from the frontend instead of a separately developed backend server.
 
@@ -195,15 +219,20 @@ This project helped demonstrate and practise:
 - Performing database operations using Supabase.
 - Using Git and GitHub for version control and project management.
 - Organizing a web project into separate HTML, CSS, and JavaScript files.
+- Working with Bootstrap components such as modals, forms, and navigation bars.
 
 ---
 
 ## 🔮 Future Improvements
 
-Some possible improvements for future versions include:
+Planned improvements for future versions include:
 
 - Enable email verification.
-- Implement password reset functionality.
+- Implement Remember Me functionality.
+- Implement Forgot Password functionality.
+- Add image upload functionality using Supabase Storage.
+- Complete claim submission and management.
+- Allow reporters to accept or reject claim requests.
 - Improve authentication and account management.
 - Add more advanced search and filtering options.
 - Improve database security and access control.

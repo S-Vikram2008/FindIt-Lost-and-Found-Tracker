@@ -71,8 +71,8 @@ body {
 }
 
 /* Signup modal */
-.signup-modal {
-    border-radius: 50%;
+.signup-modal .modal-content {
+    border-radius: 15px;
 }
 
 .signup-modal-header {

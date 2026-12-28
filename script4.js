@@ -97,8 +97,8 @@ clear.addEventListener("click", function () {
 
 async function fetchItems() {
 
-    results.innerHTML = '';
-
+    results.innerHTML='';
+    
     let itemname = document.getElementById('itemname').value.toUpperCase();
     let itemtype = document.getElementById('itemtype').value.toUpperCase();
 
@@ -239,7 +239,7 @@ async function displayItems() {
             viewbtn.style.fontWeight = '600';
             viewbtn.style.fontSize = '13px';
             viewbtn.style.backgroundColor = '#ffe08a';
-            viewbtn.style.Color = '#7a5600';
+            viewbtn.style.color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
             card.appendChild(badge);
@@ -250,6 +250,25 @@ async function displayItems() {
             column.appendChild(card);
 
             results.appendChild(column);
+
+            viewbtn.addEventListener("click",function(){
+
+                badgeModal.textContent=badge.textContent;
+                ds1.textContent=badge.textContent.toLowerCase();
+                ds2.textContent=badge.textContent.toLowerCase();
+
+                if (badge.textContent=='LOST'){
+                    badgeModal.classList.add('bg-danger');
+                }
+                if (badge.textContent=='FOUND'){
+                    badgeModal.classList.add('bg-success');
+                }
+
+
+                itemName.textContent=cardtitle.textContent;
+                itemLocation.textContent=cardlocation.textContent;
+                modal.show();
+            })
 
         });
     }
@@ -277,3 +296,28 @@ logout.addEventListener("click", async function () {
 
     window.location.href = 'signin.html';
 });
+
+
+const claimModal = document.getElementById('claim-modal');
+let badgeModal=document.getElementById('item-type');
+let itemName=document.getElementById('item-name');
+let itemLocation=document.getElementById('item-location');
+
+const modal = new bootstrap.Modal(claimModal);
+let cancelbtn=document.getElementById('cancelbtn');
+let claimform=document.getElementById('claim-form');
+let submitclaim=document.getElementById('submitclaim');
+
+let ds1=document.getElementById('ds1');
+let ds2=document.getElementById('ds2');
+
+cancelbtn.addEventListener("click",function(){
+    modal.hide();
+    claimform.reset();
+})
+
+submitclaim.addEventListener("click",function(){
+    modal.hide();
+    alertmodal("Claim Request Sent Successfully and is under review ...",'✅');
+
+})

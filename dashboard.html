@@ -22,7 +22,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark dashboard-navbar">
         <div class="container-fluid">
 
-            <a class="navbar-brand fw-bold dashboard-brand" href="dashboard.html">
+            <a class="navbar-brand fw-bold dashboard-brand" href="/">
                 🗝️ FindIt
             </a>
 
@@ -34,11 +34,11 @@
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
-                        <a href="dashboard.html" class="nav-link active dashboard-link">Dashboard</a>
+                        <a href="/dashboard.html" class="nav-link active dashboard-link">Dashboard</a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="browseitems.html" class="nav-link dashboard-link">Browse Items</a>
+                        <a href="/browseitems.html" class="nav-link dashboard-link">Browse Items</a>
                     </li>
 
                     <li class="nav-item">
@@ -166,7 +166,7 @@
 
                         <label class="form-label mt-2 report-image-label">Image of Item :</label>
 
-                        <input type="file" class="form-control report-file">
+                        <input type="file" class="form-control report-file" id="imgdata" accept="image/*">
 
                     </form>
                 </div>
@@ -190,6 +190,41 @@
             </div>
         </div>
     </div>
+
+
+    <div class="modal fade" id="claim-modal" tabindex="-1" style="border-radius: 20px;background-color:rgba(30,27,75,0.3);">
+
+        <div class="modal-dialog" style="max-width: 960px; width: 100%;background-color: #fff;border-radius: 50%;">
+            <div class="modal-content">
+
+                <div class="modal-header" style="background: linear-gradient(120deg, #312e81, #7c3aed);">
+                    <div class="modal-title text-white report-modal-title" style="font-size: 20px;font-weight: 700;">
+                        Submit a Claim Request
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <div class="badge" id="item-type" style="font-size: 14 px;font-weight: 600;color: #fff;"></div>
+                    <p id="item-name" class="mt-2" style="font-weight: 700;font-size: 20px;color: #111;"></p>
+                    <span style="background-color: #fef3c7;color: #92400e;font-size: 15px;font-weight: 400;border-radius: 10px;padding: 7px;">Reported Location : <span id="item-location"></span></span>
+                    <hr>
+                    <p style="color: #be123c;font-size: 20px;font-weight: 600;">Describe the item you <span id="ds1">lost</span></p>
+                    <p style="font-size: 17px;color: #555;font-weight: 400;">Provide details that can help the person who <span id="ds2">found</span> the item verify your claim.</p>
+
+                    <form id="claim-form">
+                        <textarea class="form-control w-100" rows="6" style="border: 2px solid #a5b4fc;border-radius: 10px;font-size: 16px;background-color: #f5f7ff;" placeholder="Describe identifying characteristics, such as its colour, brand, distinctive features or contents. Example: I lost a black leather wallet with a small silver emblem ..."></textarea>
+                        <div class="text-end mt-5">
+                            <button type="button" id="cancelBtn" class="btn" style="background-color: #e0e7ff;color: #3730a3;font-size: 15px;">Cancel</button>
+                            <button type="button"  id="submitclaim" class="btn" style="background-color: #15803d;color:floralwhite;font-size: 15px;">Submit Claim</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
 
     <script src="script3.js"></script>
 

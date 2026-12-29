@@ -5,6 +5,7 @@ let noitems = document.getElementById('no-items');
 let reportform=document.querySelector('.report-form');
 let reportmodel=document.getElementById('reportmodel');
 
+
 const url = 'https://cxzdkhugyvuoshqiwgsr.supabase.co';
 const key = 'sb_publishable_Sdg0BsBFtdr_bBYrW4Lk_g_cKKCB13J';
 const supabaseclient = window.supabase.createClient(url, key);
@@ -96,7 +97,7 @@ function alertmodal(alertmsg, symbol) {
 async function fetchItems() {
 
     const { data, error } = await supabaseclient.from('items')
-        .select('item_name,item_type,location,created_at')
+        .select('item_name,item_type,location,created_at,image_path')
         .order('created_at', { ascending: false })
         .limit(4);
 
@@ -119,13 +120,25 @@ async function displayItems() {
 
         noitems.setAttribute('hidden', '');
 
-        items.forEach(item => {
+        for (const item of items) {
 
             let column = document.createElement('div');
             column.classList.add('col-12', 'col-md-4', 'col-lg-3');
 
             let card = document.createElement('div');
             card.classList.add('card', 'p-3', 'mb-3', 'mt-3');
+
+            let cardimgdiv=document.createElement('div');
+            cardimgdiv.classList.add('card-img-top');
+
+            let cardimg=document.createElement('img');
+            cardimg.setAttribute('width','330px');
+            cardimg.setAttribute('height','300px');
+
+
+            cardimgdiv.appendChild(cardimg);
+
+
 
             let cardbody = document.createElement('div');
             cardbody.classList.add('card-body');
@@ -177,6 +190,7 @@ async function displayItems() {
             viewbtn.classList.add('btn', 'w-100', 'rounded');
 
             viewbtn.textContent = 'Claim';
+            viewbtn.id='claimbtn';
             viewbtn.style.fontFamily = 'Inter';
             viewbtn.style.fontWeight = '600';
             viewbtn.style.fontSize = '13px';
@@ -184,7 +198,44 @@ async function displayItems() {
             viewbtn.style.Color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
+            viewbtn.addEventListener("click",function(){
+
+                badgeModal.textContent=badge.textContent;
+                ds1.textContent=badge.textContent.toLowerCase();
+                ds2.textContent=badge.textContent.toLowerCase();
+
+                if (badge.textContent=='LOST'){
+                    badgeModal.classList.add('bg-danger');
+                    badgeModal.classList.remove('bg-success');
+                }
+                if (badge.textContent=='FOUND'){
+                    badgeModal.classList.add('bg-success');
+                    badgeModal.classList.remove('bg-danger');
+                }
+
+
+                itemName.textContent=cardtitle.textContent;
+                itemLocation.textContent=cardlocation.textContent;
+                modal.show();
+            })
+
+
+            if(item.image_path)
+            {
+                const {data} = await supabaseclient
+                    .storage
+                    .from('item-images')
+                    .getPublicUrl(item.image_path);
+
+                cardimg.src = data.publicUrl;
+            }
+            else
+            {
+                cardimg.src = 'no-image.png';
+            }
+
             card.appendChild(badge);
+            card.appendChild(cardimgdiv);
             card.appendChild(cardtitle);
             card.append(locationanddate);
             card.appendChild(viewbtn);
@@ -193,7 +244,8 @@ async function displayItems() {
 
             results.appendChild(column);
 
-        });
+
+        };
     }
     else {
         noitems.removeAttribute('hidden');
@@ -239,7 +291,7 @@ cancelbtn.addEventListener("click", function () {
 });
 
 
-async function insertRecords(itemName, Category, Description, locate, itemType) {
+async function insertRecords(itemName, Category, Description, locate, itemType,imageurl) {
 
     let userid = await getUserID();
 
@@ -251,7 +303,8 @@ async function insertRecords(itemName, Category, Description, locate, itemType) 
             description: Description.toUpperCase(),
             item_type: itemType.toUpperCase(),
             category: Category.toUpperCase(),
-            location: locate.toUpperCase()
+            location: locate.toUpperCase(),
+            image_path:imageurl
         });
 
         if (error) {
@@ -270,15 +323,58 @@ async function insertRecords(itemName, Category, Description, locate, itemType) 
     }
 }
 
+async function cleanimage(filename){
+    let userid=await getUserID();
+    let extension=filename.split('.').pop();
 
-reportbtn.addEventListener("click", () => {
+    let fileurl = userid+'/'+crypto.randomUUID()+'.' + extension;
+
+    return fileurl;
+}
+
+async function uploadimage(imageurl,file){
+    const {data,error}=await supabaseclient.storage.from('item-images').upload(imageurl,file);
+    if(error)
+    {
+        alertmodal(error.message,'❌');
+        return false;
+    }
+
+    return true;
+
+}
+
+async function generateurl(imageurl){
+    const {data,error}=await supabaseclient.storage.from('item-images').getPublicUrl(imageurl);
+    return data.publicUrl;
+}
+
+
+reportbtn.addEventListener("click", async function(){
 
     let itemname = document.getElementById('itemname');
     let category = document.getElementById('category');
     let location = document.getElementById('location');
     let description = document.getElementById('description');
 
-    validateReport(itemname, category, description, location);
+    let imagedata=document.getElementById('imgdata');
+    let file=imagedata.files[0];
+
+    let imageurl=null;
+
+    if (file){
+        imageurl=await cleanimage(file.name);
+        let uploaded=await uploadimage(imageurl,file);
+        if (!uploaded)
+        {
+            return;
+        }
+        
+      
+    }
+
+
+     validateReport(itemname, category, description, location,imageurl);
 });
 
 
@@ -316,7 +412,7 @@ lostbtn.addEventListener("click", function () {
 });
 
 
-function validateReport(itemname, category, description, Location) {
+function validateReport(itemname,category, description, Location,imageurl) {
 
     let itemName = itemname.value;
     let Category = category.value;
@@ -332,6 +428,37 @@ function validateReport(itemname, category, description, Location) {
     }
 
     if (itemName.trim() != '' && Category.trim() != '' && Description.trim() != '' && locate.trim() != '') {
-        insertRecords(itemName, Category, Description, locate, itemType);
+        insertRecords(itemName, Category, Description,locate, itemType,imageurl);
     }
 }
+
+const claimModal = document.getElementById('claim-modal');
+let badgeModal=document.getElementById('item-type');
+let itemName=document.getElementById('item-name');
+let itemLocation=document.getElementById('item-location');
+
+const modal = new bootstrap.Modal(claimModal);
+let cancelBtn=document.getElementById('cancelBtn');
+let claimform=document.getElementById('claim-form');
+let submitclaim=document.getElementById('submitclaim');
+
+let ds1=document.getElementById('ds1');
+let ds2=document.getElementById('ds2');
+
+cancelBtn.addEventListener("click",function(){
+    modal.hide();
+    claimform.reset();
+})
+
+submitclaim.addEventListener("click",function(){
+    modal.hide();
+    alertmodal("Claim Request Sent Successfully and is under review ...",'✅');
+
+})
+
+
+
+
+
+
+

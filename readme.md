@@ -29,6 +29,8 @@ The project focuses on learning frontend web development, JavaScript functionali
 - **Search Functionality:** Search through available item listings.
 - **Item Filtering:** Filter reported items based on their LOST or FOUND status.
 - **Item Details:** View additional information about reported items.
+- **Image Upload:** Upload images of lost and found belongings using Supabase Storage.
+- **Default Item Image:** Display a default placeholder image when an item is reported without an uploaded image.
 - **Responsive Interface:** Uses Bootstrap to provide a responsive layout.
 - **Database Integration:** Uses Supabase to store and retrieve application data.
 - **Dynamic UI:** Uses JavaScript DOM manipulation to generate item cards and interact with Bootstrap components.
@@ -37,7 +39,6 @@ The project focuses on learning frontend web development, JavaScript functionali
 
 The following features are planned for future development:
 
-- **Image Upload:** Allow users to upload images of lost and found belongings.
 - **Remember Me:** Implement a Remember Me option during login.
 - **Forgot Password:** Add password recovery functionality.
 - **Claim Management:** Implement complete claim submission and management using Supabase.
@@ -58,7 +59,7 @@ The following features are planned for future development:
 | CSS3 | Custom styling |
 | Bootstrap 5.3.3 | Responsive layout and UI components |
 | JavaScript | Application functionality and DOM manipulation |
-| Supabase | Authentication and database management |
+| Supabase | Authentication, database management, and file storage |
 | Git | Version control |
 | GitHub | Source code hosting |
 
@@ -85,6 +86,7 @@ FindIt-Lost-and-Found-Tracker/
 ├── script4.js
 │
 ├── favicon-brasskey.svg
+├── no-image.png
 │
 ├── README.md
 └── LICENSE
@@ -122,24 +124,25 @@ Open:
 http://127.0.0.1:5500/signin.html
 ```
 
-The application requires a working Supabase configuration to use its authentication and database features.
+The application requires a working Supabase configuration to use its authentication, database, and image storage features.
 
 ---
 
 ## ⚙️ Supabase Configuration
 
-FindIt uses Supabase for authentication and database operations.
+FindIt uses Supabase for authentication, database operations, and image storage.
 
 To run the application with your own Supabase project:
 
 1. Create a project in [Supabase](https://supabase.com/).
 2. Configure the required database tables.
 3. Configure the required Row Level Security (RLS) policies.
-4. Enable the authentication providers you intend to use.
-5. Update the Supabase project URL and publishable key in the JavaScript files.
-6. Configure the appropriate authentication redirect URLs.
+4. Create and configure a Storage bucket for item images.
+5. Enable the authentication providers you intend to use.
+6. Update the Supabase project URL and publishable key in the JavaScript files.
+7. Configure the appropriate authentication redirect URLs.
 
-**Important:** The Supabase database schema and security policies must match the queries used by the application. Incorrect configuration may cause authentication or database operations to fail.
+**Important:** The Supabase database schema, Storage configuration, and security policies must match the queries and operations used by the application. Incorrect configuration may cause authentication, database, or image upload operations to fail.
 
 Never expose your Supabase `service_role` key in frontend code. Only use the publishable key in the browser, with appropriate RLS policies enabled.
 
@@ -161,35 +164,31 @@ Email confirmation is currently not enabled for registration.
 
 Remember Me and Forgot Password functionality have not yet been implemented.
 
-### 3. Pending Image Upload Functionality
-
-Users cannot currently upload images of lost or found belongings.
-
-### 4. Claim Management Is Incomplete
+### 3. Claim Management Is Incomplete
 
 The claim interface currently displays a demonstration success message. Actual claim submission, database storage, and reporter-side claim management are pending.
 
-### 5. Not a Production-Ready Application
+### 4. Not a Production-Ready Application
 
 This project was developed primarily for learning purposes.
 
 It has not undergone professional security auditing, extensive testing, or production-level optimization.
 
-### 6. Database and Security Limitations
+### 5. Database and Security Limitations
 
-The application relies on Supabase database configuration and Row Level Security policies.
+The application relies on Supabase database configuration, Storage configuration, and Row Level Security policies.
 
-Incorrect or incomplete policies may result in unauthorized access or failed database operations. The project should not be used to store sensitive personal information.
+Incorrect or incomplete policies may result in unauthorized access or failed database and storage operations. The project should not be used to store sensitive personal information.
 
-### 7. No Guaranteed Recovery of Lost Belongings
+### 6. No Guaranteed Recovery of Lost Belongings
 
 FindIt only provides a platform for reporting and browsing items. It cannot guarantee that a lost item will be found or returned to its owner.
 
-### 8. Limited Testing
+### 7. Limited Testing
 
 The application has been developed and tested as a learning project. It may contain bugs, unexpected behavior, or compatibility issues.
 
-### 9. No Dedicated Backend Server
+### 8. No Dedicated Backend Server
 
 The application uses Supabase directly from the frontend instead of a separately developed backend server.
 
@@ -200,7 +199,7 @@ The application uses Supabase directly from the frontend instead of a separately
 - Do not submit passwords, financial information, identification documents, or other sensitive information through the application.
 - Use test accounts and non-sensitive demonstration data.
 - Do not assume that email addresses or other submitted information are verified.
-- Database access depends on the configured Supabase security policies.
+- Database and Storage access depend on the configured Supabase security policies.
 - Do not publish secret API keys or service-role credentials.
 
 ---
@@ -217,6 +216,7 @@ This project helped demonstrate and practise:
 - Asynchronous JavaScript using `async` and `await`.
 - Integrating Supabase authentication.
 - Performing database operations using Supabase.
+- Uploading and retrieving images using Supabase Storage.
 - Using Git and GitHub for version control and project management.
 - Organizing a web project into separate HTML, CSS, and JavaScript files.
 - Working with Bootstrap components such as modals, forms, and navigation bars.
@@ -230,7 +230,6 @@ Planned improvements for future versions include:
 - Enable email verification.
 - Implement Remember Me functionality.
 - Implement Forgot Password functionality.
-- Add image upload functionality using Supabase Storage.
 - Complete claim submission and management.
 - Allow reporters to accept or reject claim requests.
 - Improve authentication and account management.

@@ -20,6 +20,33 @@ async function getUserID() {
     }
 }
 
+async function cleanimage(filename){
+    let userid=await getUserID();
+    let extension=filename.split('.').pop();
+
+    let fileurl = userid+'/'+crypto.randomUUID()+'.' + extension;
+
+    return fileurl;
+}
+
+async function uploadimage(imageurl,file){
+    const {data,error}=await supabaseclient.storage.from('item-images').upload(imageurl,file);
+    if(error)
+    {
+        alertmodal(error.message,'❌');
+        return false;
+    }
+
+    return true;
+
+}
+
+async function generateurl(imageurl){
+    const {data,error}=await supabaseclient.storage.from('item-images').getPublicUrl(imageurl);
+    return data.publicUrl;
+}
+
+
 getUserID();
 
 
@@ -106,7 +133,7 @@ async function fetchItems() {
 
         const { data, error } = await supabaseclient
             .from('items')
-            .select('item_name,item_type,location,created_at')
+            .select('item_name,item_type,location,created_at,image_path')
             .order('created_at', { ascending: false });
 
         if (error) {
@@ -124,11 +151,12 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('item_name,item_type,location,created_at')
+                .select('item_name,item_type,location,created_at,image_path')
                 .eq('item_type', itemtype.toUpperCase());
 
             if (error) {
                 alertmodal("Error in fetching database ...", '❌');
+                return [];
             }
             else {
                 return data;
@@ -139,11 +167,12 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('item_name,item_type,location,created_at')
+                .select('item_name,item_type,location,created_at,image_path')
                 .ilike('item_name', '%' + itemname + '%');
 
             if (error) {
                 alertmodal("Error in fetching database ...", '❌');
+                return [];
             }
             else {
                 return data;
@@ -154,12 +183,13 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('item_name,item_type,location,created_at')
+                .select('item_name,item_type,location,created_at,image_path')
                 .ilike('item_name', '%' + itemname + '%')
                 .eq('item_type', itemtype.toUpperCase());
 
             if (error) {
                 alertmodal("Error in fetching database ...", '❌');
+                return [];
             }
             else {
                 return data;
@@ -169,7 +199,7 @@ async function fetchItems() {
 }
 
 
-async function displayItems() {
+async function displayItems(){
 
     let items = await fetchItems();
     itemcount.textContent = items.length;
@@ -177,13 +207,23 @@ async function displayItems() {
     if (items.length>0) {
         results.innerHTML='';
 
-        items.forEach(item => {
+        for (const item of items) {
 
             let column = document.createElement('div');
             column.classList.add('col-12', 'col-md-4', 'col-lg-3');
 
             let card = document.createElement('div');
             card.classList.add('card', 'p-3', 'mb-3', 'mt-3');
+
+            let cardimgdiv=document.createElement('div');
+            cardimgdiv.classList.add('card-img-top');
+
+            let cardimg=document.createElement('img');
+            cardimg.setAttribute('width','330px');
+            cardimg.setAttribute('height','300px');
+
+
+            cardimgdiv.appendChild(cardimg);
 
             let cardbody = document.createElement('div');
             cardbody.classList.add('card-body');
@@ -243,6 +283,7 @@ async function displayItems() {
             viewbtn.style.borderColor = '#f5b301';
 
             card.appendChild(badge);
+            card.appendChild(cardimgdiv);
             card.appendChild(cardtitle);
             card.append(locationanddate);
             card.appendChild(viewbtn);
@@ -259,9 +300,11 @@ async function displayItems() {
 
                 if (badge.textContent=='LOST'){
                     badgeModal.classList.add('bg-danger');
+                    badgeModal.classList.remove('bg-success');
                 }
                 if (badge.textContent=='FOUND'){
                     badgeModal.classList.add('bg-success');
+                    badgeModal.classList.remove('bg-danger');
                 }
 
 
@@ -270,7 +313,22 @@ async function displayItems() {
                 modal.show();
             })
 
-        });
+            if(item.image_path)
+            {
+
+                const {data} = await supabaseclient
+                    .storage
+                    .from('item-images')
+                    .getPublicUrl(item.image_path);
+
+                cardimg.src = data.publicUrl;
+
+            }
+            else
+            {
+                cardimg.src = 'no-image.png';
+            }
+        }
     }
 }
 

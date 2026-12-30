@@ -5,6 +5,10 @@ let noitems = document.getElementById('no-items');
 let reportform=document.querySelector('.report-form');
 let reportmodel=document.getElementById('reportmodel');
 
+let totalCards=document.getElementById('total-cards');
+let lostCards=document.getElementById('lost-cards');
+let foundCards=document.getElementById('found-cards');
+
 
 const url = 'https://cxzdkhugyvuoshqiwgsr.supabase.co';
 const key = 'sb_publishable_Sdg0BsBFtdr_bBYrW4Lk_g_cKKCB13J';
@@ -116,6 +120,8 @@ async function displayItems() {
     let items = await fetchItems();
     results.innerHTML = '';
 
+    totalCards.textContent=items.length;
+
     if (items.length != 0) {
 
         noitems.setAttribute('hidden', '');
@@ -146,10 +152,12 @@ async function displayItems() {
             let badge = document.createElement('div');
 
             if (item.item_type === 'LOST') {
+                lostCards.textContent=Number(lostCards.textContent)+1;
                 badge.classList.add('badge', 'rounded-pill', 'w-25', 'mb-3', 'text-white');
                 badge.style.backgroundColor = '#dc3545';
             }
             else if (item.item_type === 'FOUND') {
+                foundCards.textContent=Number(foundCards.textContent)+1;
                 badge.classList.add('badge', 'rounded-pill', 'w-25', 'mb-3', 'text-white');
                 badge.style.backgroundColor = '#198754';
             }
@@ -285,7 +293,7 @@ logout.addEventListener("click", async function () {
 let cancelbtn = document.getElementById('cancelbtn');
 let reportbtn = document.getElementById('reportbtn');
 
-cancelbtn.addEventListener("click", function () {
+cancelbtn.addEventListener("click", function (){
     reportform.reset();
     bootstrap.Modal.getOrCreateInstance(reportmodel).hide();
 });

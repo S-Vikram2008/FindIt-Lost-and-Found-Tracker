@@ -1,0 +1,28 @@
+
+body {
+    background-color: #eef2fd;
+}
+
+/* Navbar */
+.dashboard-navbar {
+    background: linear-gradient(160deg, #0a58ca, #5a32a3);
+}
+
+.dashboard-brand {
+    font-weight: 700;
+    font-size: 24px;
+    font-family: Poppins;
+}
+
+.dashboard-link {
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.dashboard-logout {
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 14px;
+    cursor: pointer;
+}

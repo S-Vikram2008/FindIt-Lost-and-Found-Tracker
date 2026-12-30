@@ -58,8 +58,8 @@ body {
     font-weight: 600;
     font-size: 15px;
     background-color: #ffd166;
-    color: #1e1b4b;
-    border-radius: 20px;
+    color: #1c1a4a;
+
 }
 
 .dashboard-section-title {
@@ -139,4 +139,46 @@ body {
     font-weight: 700;
     font-family: 'Times New Roman', serif;
     border: 1px solid #c5c9dc;
+}
+
+#stat-cards{
+    border-radius: 14px;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stat-cards:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+#stat-title{
+    font-size: 16px;
+    color: #4b4f6b;
+    font-weight: 700;
+}
+
+#total-cards,#lost-cards,#found-cards{
+    font-size: 30px;
+    font-weight: 700;
+    color: #1c1a4a;
+}
+
+#total-icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #4a32a8;
+}
+
+#lost-icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #b42332;
+}
+#found-icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #146c43;
 }

@@ -1,18 +1,20 @@
 # 🗝️ FindIt – Lost and Found Tracker
 
-A beginner-level web application built to help users report, browse, and find lost or found belongings.
+A web-based Lost and Found Tracker that helps users report missing belongings, browse reported items, and connect with people who may have found or lost them.
 
-FindIt provides a simple platform where users can submit information about lost and found items and browse reported items. The application uses **HTML, CSS, Bootstrap, JavaScript, and Supabase**.
+FindIt is built using **HTML, CSS, Bootstrap, JavaScript, and Supabase**. It demonstrates frontend development, user authentication, database operations, and cloud-based image storage.
 
-> **Project Status:** Beginner-level project developed for learning and practice. Some features are still under development. This application is not intended for production use.
+> **Project Status:** Actively developed as a learning project. Core reporting, browsing, authentication, and image-upload functionality have been implemented. Some features and workflows are still under development.
 
 ---
 
 ## 📌 About the Project
 
-Losing personal belongings can be frustrating. FindIt is a simple Lost and Found Tracker created to demonstrate how a web application can help users report missing belongings and discover items reported by others.
+Losing personal belongings can be frustrating. FindIt aims to provide a centralized platform where users can report lost belongings, post items they have found, and browse existing reports.
 
-The project focuses on learning frontend web development, JavaScript functionality, authentication, database integration, and working with a backend-as-a-service platform.
+The application allows users to create accounts, manage their sessions, submit item reports, upload images, and explore reported belongings.
+
+The project focuses on developing practical skills in frontend development, asynchronous JavaScript, authentication, database integration, and cloud storage.
 
 ---
 
@@ -21,33 +23,35 @@ The project focuses on learning frontend web development, JavaScript functionali
 ### ✅ Implemented Features
 
 - **User Registration:** Create an account using the signup page.
-- **User Login:** Log in using registered credentials.
-- **Google Authentication:** Google sign-in functionality is included and requires appropriate Supabase and Google OAuth configuration.
-- **Dashboard:** Access the main application interface after logging in.
-- **Report Items:** Submit reports for lost and found belongings.
-- **Browse Items:** View items reported through the application.
-- **Search Functionality:** Search through available item listings.
-- **Item Filtering:** Filter reported items based on their LOST or FOUND status.
-- **Item Details:** View additional information about reported items.
-- **Image Upload:** Upload images of lost and found belongings using Supabase Storage.
-- **Default Item Image:** Display a default placeholder image when an item is reported without an uploaded image.
-- **Responsive Interface:** Uses Bootstrap to provide a responsive layout.
-- **Database Integration:** Uses Supabase to store and retrieve application data.
-- **Dynamic UI:** Uses JavaScript DOM manipulation to generate item cards and interact with Bootstrap components.
+- **User Login:** Authenticate using registered email and password.
+- **Google Authentication:** Google OAuth sign-in integration through Supabase.
+- **Dashboard:** Access the main application interface after authentication.
+- **Report Lost Items:** Submit reports for belongings that have been lost.
+- **Report Found Items:** Post information about belongings that have been found.
+- **Item Categories:** Classify reported items using categories.
+- **Item Descriptions:** Provide additional information about reported belongings.
+- **Image Upload:** Upload item photographs using Supabase Storage.
+- **Unique Image Paths:** Generate unique storage filenames to avoid filename conflicts.
+- **Browse Items:** View items reported by users.
+- **Search Functionality:** Search for items using their names.
+- **Item Filtering:** Filter listings based on LOST and FOUND types.
+- **Item Details:** View additional information through Bootstrap modals.
+- **Default Item Image:** Display a placeholder image when an item has no uploaded photograph.
+- **Claim Submission:** Submit claim requests with a description of ownership.
+- **Database Integration:** Store and retrieve item and claim information using Supabase.
+- **My Reports:** View claim requests associated with items reported by the logged-in user.
+- **Responsive Interface:** Build layouts using Bootstrap 5.3.3.
+- **Dynamic UI:** Generate item cards and interact with page elements using JavaScript DOM manipulation.
+- **User Logout:** Sign out through Supabase authentication.
 
-### 🚧 Pending Features
+### 🚧 Pending Features and Improvements
 
-The following features are planned for future development:
-
-- **Remember Me:** Implement a Remember Me option during login.
+- **Remember Me:** Implement the Remember Me option during login.
 - **Forgot Password:** Add password recovery functionality.
-- **Claim Management:** Implement complete claim submission and management using Supabase.
-  - Store submitted claims in the database.
-  - Allow item reporters to view incoming claims.
-  - Allow reporters to accept or reject claim requests.
-  - Associate claims with the corresponding users and reported items.
-
-**Note:** The Claim interface is currently implemented as a UI prototype. The success message is for demonstration purposes; claim requests are not yet stored in the database.
+- **Contact Reporter:** Complete the workflow for contacting users who reported LOST items.
+- **Claim Workflow:** Further refine claim submission and reporter-side request management.
+- **Email Verification:** Enable and configure email confirmation.
+- **Testing:** Perform more extensive end-to-end testing.
 
 ---
 
@@ -55,13 +59,32 @@ The following features are planned for future development:
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Page structure |
+| HTML5 | Webpage structure |
 | CSS3 | Custom styling |
-| Bootstrap 5.3.3 | Responsive layout and UI components |
+| Bootstrap 5.3.3 | Responsive layouts and UI components |
 | JavaScript | Application functionality and DOM manipulation |
-| Supabase | Authentication, database management, and file storage |
+| Supabase Auth | User authentication |
+| Supabase Database | Storing and retrieving application records |
+| Supabase Storage | Uploading and retrieving item images |
 | Git | Version control |
 | GitHub | Source code hosting |
+
+---
+
+## 🏗️ Application Architecture
+
+FindIt uses a frontend-to-Supabase architecture without a separately developed backend server.
+
+**Application flow:**
+
+1. Users access the application through the browser.
+2. HTML, CSS, Bootstrap, and JavaScript provide the interface and application logic.
+3. Supabase Authentication handles user registration, login, and sessions.
+4. Supabase Database stores user profiles, item reports, and claim requests.
+5. Supabase Storage stores uploaded item images.
+6. JavaScript retrieves database records and dynamically updates the interface.
+
+The application communicates directly with Supabase using the Supabase JavaScript client.
 
 ---
 
@@ -70,20 +93,24 @@ The following features are planned for future development:
 ```text
 FindIt-Lost-and-Found-Tracker/
 │
+├── index.html
 ├── signin.html
 ├── signup.html
 ├── dashboard.html
 ├── browseitems.html
+├── myreports.html
 │
 ├── styles1.css
 ├── styles2.css
 ├── styles3.css
 ├── styles4.css
+├── styles5.css
 │
 ├── script1.js
 ├── script2.js
 ├── script3.js
 ├── script4.js
+├── script5.js
 │
 ├── favicon-brasskey.svg
 ├── no-image.png
@@ -98,99 +125,82 @@ FindIt-Lost-and-Found-Tracker/
 
 ### 1. Clone the Repository
 
-Open a terminal and run:
-
 ```bash
 git clone https://github.com/S-Vikram2008/FindIt-Lost-and-Found-Tracker.git
 ```
 
-### 2. Open the Project
-
-Navigate to the downloaded project folder:
+### 2. Navigate to the Project
 
 ```bash
 cd FindIt-Lost-and-Found-Tracker
 ```
 
-### 3. Run the Application
+### 3. Open the Project
 
 Open the project folder in Visual Studio Code.
 
-You can use the **Live Server** extension to launch the application locally.
+Use the **Live Server** extension to launch the application locally.
 
-Open:
+Open the local application URL:
 
 ```text
-http://127.0.0.1:5500/signin.html
+http://127.0.0.1:5500/index.html
 ```
 
-The application requires a working Supabase configuration to use its authentication, database, and image storage features.
+A working Supabase configuration is required for authentication, database operations, and image storage.
 
 ---
 
 ## ⚙️ Supabase Configuration
 
-FindIt uses Supabase for authentication, database operations, and image storage.
+FindIt uses Supabase for authentication, database management, and image storage.
 
-To run the application with your own Supabase project:
+To configure the application with your own Supabase project:
 
-1. Create a project in [Supabase](https://supabase.com/).
-2. Configure the required database tables.
-3. Configure the required Row Level Security (RLS) policies.
-4. Create and configure a Storage bucket for item images.
-5. Enable the authentication providers you intend to use.
-6. Update the Supabase project URL and publishable key in the JavaScript files.
-7. Configure the appropriate authentication redirect URLs.
+1. Create a project at [Supabase](https://supabase.com/).
+2. Configure the required database tables, including user profiles, items, and claims.
+3. Configure appropriate Row Level Security (RLS) policies.
+4. Create a Storage bucket named `item-images`.
+5. Configure the required Storage policies.
+6. Enable the authentication providers you intend to use.
+7. Update the Supabase project URL and publishable key in the JavaScript files.
+8. Configure the appropriate authentication redirect URLs.
 
-**Important:** The Supabase database schema, Storage configuration, and security policies must match the queries and operations used by the application. Incorrect configuration may cause authentication, database, or image upload operations to fail.
-
-Never expose your Supabase `service_role` key in frontend code. Only use the publishable key in the browser, with appropriate RLS policies enabled.
+**Security Note:** Never expose your Supabase `service_role` key in frontend code. Use the publishable key with appropriate database and Storage security policies.
 
 ---
 
 ## ⚠️ Limitations
 
-FindIt is a beginner-level project and has several limitations.
+FindIt is primarily a learning project and is not intended for production use.
 
-### 1. Email Verification Is Not Enabled
+### 1. Email Verification
 
-Email confirmation is currently not enabled for registration.
+Email confirmation is not currently enabled.
 
-- Email ownership is not verified.
-- Account recovery and email-based verification should not be assumed to work.
-- Use test accounts and non-sensitive demonstration data.
+### 2. Authentication Enhancements
 
-### 2. Pending Authentication Features
+Remember Me and Forgot Password functionality are not yet implemented.
 
-Remember Me and Forgot Password functionality have not yet been implemented.
+### 3. Contact Workflow
 
-### 3. Claim Management Is Incomplete
+The Contact Reporter functionality for LOST items requires further development.
 
-The claim interface currently displays a demonstration success message. Actual claim submission, database storage, and reporter-side claim management are pending.
+### 4. Security Configuration
 
-### 4. Not a Production-Ready Application
+Database and Storage access depend on correctly configured Supabase Row Level Security policies.
 
-This project was developed primarily for learning purposes.
+### 5. Limited Testing
 
-It has not undergone professional security auditing, extensive testing, or production-level optimization.
+The application has been developed and tested as a learning project. It may contain bugs or unexpected behavior.
 
-### 5. Database and Security Limitations
+### 6. No Dedicated Backend Server
 
-The application relies on Supabase database configuration, Storage configuration, and Row Level Security policies.
+The application communicates directly with Supabase rather than using a separately developed backend server.
 
-Incorrect or incomplete policies may result in unauthorized access or failed database and storage operations. The project should not be used to store sensitive personal information.
+### 7. No Guaranteed Recovery
 
-### 6. No Guaranteed Recovery of Lost Belongings
-
-FindIt only provides a platform for reporting and browsing items. It cannot guarantee that a lost item will be found or returned to its owner.
-
-### 7. Limited Testing
-
-The application has been developed and tested as a learning project. It may contain bugs, unexpected behavior, or compatibility issues.
-
-### 8. No Dedicated Backend Server
-
-The application uses Supabase directly from the frontend instead of a separately developed backend server.
+FindIt provides a platform for reporting and browsing belongings but cannot guarantee that lost items will be recovered.
 
 ---
 
@@ -198,47 +208,43 @@ The application uses Supabase directly from the frontend instead of a separately
 
 - Do not submit passwords, financial information, identification documents, or other sensitive information through the application.
 - Use test accounts and non-sensitive demonstration data.
-- Do not assume that email addresses or other submitted information are verified.
-- Database and Storage access depend on the configured Supabase security policies.
 - Do not publish secret API keys or service-role credentials.
+- Configure RLS policies to restrict unauthorized database access.
+- Configure Storage policies according to the application's image-access requirements.
 
 ---
 
 ## 🎯 Learning Objectives
 
-This project helped demonstrate and practise:
+This project provided practical experience with:
 
-- Structuring web pages using HTML.
-- Styling interfaces using CSS.
-- Building responsive layouts with Bootstrap.
+- HTML page structure and CSS styling.
+- Responsive web design using Bootstrap.
 - JavaScript functions, events, and DOM manipulation.
 - Form handling and input validation.
 - Asynchronous JavaScript using `async` and `await`.
-- Integrating Supabase authentication.
-- Performing database operations using Supabase.
-- Uploading and retrieving images using Supabase Storage.
-- Using Git and GitHub for version control and project management.
-- Organizing a web project into separate HTML, CSS, and JavaScript files.
-- Working with Bootstrap components such as modals, forms, and navigation bars.
+- Supabase Authentication and session management.
+- Database operations using the Supabase JavaScript client.
+- Cloud image uploads using Supabase Storage.
+- Dynamic retrieval and display of database records.
+- Working with UUIDs and user authentication IDs.
+- Git and GitHub version control.
+- Integrating frontend applications with a Backend-as-a-Service platform.
 
 ---
 
 ## 🔮 Future Improvements
 
-Planned improvements for future versions include:
-
-- Enable email verification.
 - Implement Remember Me functionality.
-- Implement Forgot Password functionality.
-- Complete claim submission and management.
-- Allow reporters to accept or reject claim requests.
-- Improve authentication and account management.
-- Add more advanced search and filtering options.
-- Improve database security and access control.
-- Add better error handling and loading indicators.
-- Improve mobile responsiveness and accessibility.
-- Add notifications for item-related updates.
-- Perform more extensive testing.
+- Add Forgot Password functionality.
+- Enable email verification.
+- Complete the Contact Reporter workflow.
+- Improve claim request management.
+- Strengthen database and Storage security policies.
+- Add improved loading indicators and error handling.
+- Improve accessibility and mobile responsiveness.
+- Add notifications for important item-related updates.
+- Perform comprehensive application testing.
 
 ---
 
@@ -250,22 +256,20 @@ B.Tech – Information Technology
 
 GitHub: [@S-Vikram2008](https://github.com/S-Vikram2008)
 
+**Repository:** [FindIt – Lost and Found Tracker](https://github.com/S-Vikram2008/FindIt-Lost-and-Found-Tracker)
+
 ---
 
 ## 📄 License
 
 This project is licensed under the **MIT License**.
 
-You are free to use, copy, modify, distribute, and adapt this project, subject to the terms of the license.
-
-See the [LICENSE](LICENSE) file for the complete license text.
+See the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## ⭐ Acknowledgement
 
-FindIt was developed as a beginner-level web development project to explore frontend technologies and backend integration using Supabase.
+FindIt was developed as a learning project to explore frontend web development, JavaScript, authentication, database integration, and cloud storage using Supabase.
 
 Thank you for visiting the repository!
-
-If you find this project useful for learning, feel free to explore the source code.

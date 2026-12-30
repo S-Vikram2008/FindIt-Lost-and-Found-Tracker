@@ -17,6 +17,7 @@ async function getUserID() {
     }
     else {
         window.location.href = 'signin.html';
+        return null;
     }
 }
 
@@ -133,7 +134,7 @@ async function fetchItems() {
 
         const { data, error } = await supabaseclient
             .from('items')
-            .select('item_name,item_type,location,created_at,image_path')
+            .select('id,item_name,item_type,location,created_at,image_path')
             .order('created_at', { ascending: false });
 
         if (error) {
@@ -151,7 +152,7 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('item_name,item_type,location,created_at,image_path')
+                .select('id,item_name,item_type,location,created_at,image_path')
                 .eq('item_type', itemtype.toUpperCase());
 
             if (error) {
@@ -167,7 +168,7 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('item_name,item_type,location,created_at,image_path')
+                .select('id,item_name,item_type,location,created_at,image_path')
                 .ilike('item_name', '%' + itemname + '%');
 
             if (error) {
@@ -183,7 +184,7 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('item_name,item_type,location,created_at,image_path')
+                .select('id,item_name,item_type,location,created_at,image_path')
                 .ilike('item_name', '%' + itemname + '%')
                 .eq('item_type', itemtype.toUpperCase());
 
@@ -202,6 +203,7 @@ async function fetchItems() {
 async function displayItems(){
 
     let items = await fetchItems();
+
     itemcount.textContent = items.length;
 
     if (items.length>0) {
@@ -272,9 +274,17 @@ async function displayItems(){
             locationanddate.appendChild(carddate);
 
             let viewbtn = document.createElement('button');
+            
             viewbtn.classList.add('btn', 'w-100', 'rounded');
 
-            viewbtn.textContent = 'Claim';
+            if (item.item_type === 'LOST') {
+                viewbtn.textContent = 'Contact Reporter';
+            }
+            else{
+                viewbtn.textContent = 'Claim';
+            }
+
+            
             viewbtn.style.fontFamily = 'Inter';
             viewbtn.style.fontWeight = '600';
             viewbtn.style.fontSize = '13px';
@@ -294,9 +304,35 @@ async function displayItems(){
 
             viewbtn.addEventListener("click",function(){
 
+                item_id=item.id;
+
                 badgeModal.textContent=badge.textContent;
-                ds1.textContent=badge.textContent.toLowerCase();
-                ds2.textContent=badge.textContent.toLowerCase();
+
+                if (viewbtn.textContent=='Contact Reporter'){
+                    ds1.textContent='wish to report to Reporter ... ';
+                }
+                else{
+                    if ((badge.textContent.toLowerCase())=='lost'){
+                        ds1.textContent='found';
+                    }
+                    else{
+                        ds1.textContent='lost';
+                    }
+                }
+
+                if (viewbtn.textContent=='Contact Reporter'){
+                    ds2.textContent='lost the item recognise your report and ';
+                }
+                else{
+                    if ((badge.textContent.toLowerCase())=='lost'){
+                        ds1.textContent='found';
+                    }
+                    else{
+                        ds1.textContent='lost';
+                    }
+                }
+                
+                
 
                 if (badge.textContent=='LOST'){
                     badgeModal.classList.add('bg-danger');
@@ -311,6 +347,7 @@ async function displayItems(){
                 itemName.textContent=cardtitle.textContent;
                 itemLocation.textContent=cardlocation.textContent;
                 modal.show();
+                
             })
 
             if(item.image_path)
@@ -335,6 +372,7 @@ async function displayItems(){
 
 let searchbtn = document.getElementById('searchbtn');
 
+
 displayItems();
 
 searchbtn.addEventListener("click", function () {
@@ -355,8 +393,84 @@ logout.addEventListener("click", async function () {
     window.location.href = 'signin.html';
 });
 
+function validateClaim(){
+    if (description.value.trim()==''){
+        description.classList.add('border-danger');
+        return false;
+    }
+    else{
+        description.classList.remove('border-danger');
+        return true;
+    }
+}
+
+async function InsertClaim(item_id, user_id, proof, recipient_id,username,itemname) {
+
+    const { data, error } = await supabaseclient
+        .from('claims')
+        .insert({
+            item_id: item_id,
+            user_id: user_id,
+            description: proof,
+            recipient_id: recipient_id,
+            username:username,
+            item_name:itemname
+        });
+
+    if (error) {
+        alertmodal(error.message, '❌');
+        return false;
+    }
+    else{
+        return true;
+    }
+
+    
+}
+
+async function getClaimDetails(){
+    let user_id=await getUserID();
+    let proof=description.value.trim();
+    let username;
+    let recipient_id;
+    let itemname;
+
+    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',user_id).single();
+    if (error)
+    {
+        alertmodal("Cannot fetch Details. Please try again by logging out and login in again ... ",'❌');
+        return null;
+    }
+    else
+    {
+        username=data.username;
+    }
+
+    const {data:newdata,error:newerror}=await supabaseclient.from('items').select('user_id,item_name').eq('id',item_id).single();
+    if (newerror)
+    {
+        alertmodal("Cannot fetch Details of the founder. Please try again later ... ",'❌');
+        return null;
+    }
+    else{
+        recipient_id=newdata.user_id;
+        itemname=newdata.item_name;
+    }
+
+    if (user_id === recipient_id)
+    {
+        alertmodal("You cannot claim your own reported item.",'❌');
+        return null;
+    }
+
+    return {item_id,user_id,proof,recipient_id,username,itemname};
+
+}
+
 
 const claimModal = document.getElementById('claim-modal');
+let claimbtn=document.getElementById('claimbtn');
+
 let badgeModal=document.getElementById('item-type');
 let itemName=document.getElementById('item-name');
 let itemLocation=document.getElementById('item-location');
@@ -366,16 +480,52 @@ let cancelbtn=document.getElementById('cancelbtn');
 let claimform=document.getElementById('claim-form');
 let submitclaim=document.getElementById('submitclaim');
 
+let description=document.getElementById('description');
+let item_id;
+
 let ds1=document.getElementById('ds1');
 let ds2=document.getElementById('ds2');
 
 cancelbtn.addEventListener("click",function(){
+    description.classList.remove('border-danger');
     modal.hide();
     claimform.reset();
 })
 
-submitclaim.addEventListener("click",function(){
-    modal.hide();
-    alertmodal("Claim Request Sent Successfully and is under review ...",'✅');
+submitclaim.addEventListener("click",async function(){
+    let validity=validateClaim();
+    if (validity)
+    {
+        let details=await getClaimDetails();
+
+        if (details)
+        {
+            let result=await InsertClaim(details.item_id,details.user_id,details.proof,details.recipient_id,details.username,details.itemname);
+
+            if (result)
+            {
+                alertmodal("Claim Request Sent Successfully and is under review ...",'✅');
+                await displayItems();
+                
+            }
+            else{
+                alertmodal("Failed to send Claim Request ... ",'❌');
+            }
+
+            claimform.reset();
+            description.classList.remove('border-danger');
+            modal.hide();
+            
+        }
+        else
+        {
+            return;
+        }
+        
+    }
+    
+    
+
+    
 
 })

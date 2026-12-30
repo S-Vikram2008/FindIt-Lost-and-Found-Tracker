@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find It - Lost and Found Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-brasskey.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles6.css">
+</head>
+<body id="main">
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-navbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand fw-bold dashboard-brand" href="/">
+                🗝️ FindIt
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link dashboard-link">Dashboard</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="browseitems.html" class="nav-link dashboard-link">Browse Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="myreports.html" class="nav-link dashboard-link">My Reports</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="myclaims.html" class="nav-link dashboard-link active">Claims</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link dashboard-logout" id="logout">Log out</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        <p id="heading">My Claims</p>
+        <div class="row g-3" id="myclaims">
+
+        </div>
+    </div>
+
+
+    <script src="script6.js"></script>
+    </body>
+    </html>

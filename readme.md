@@ -12,24 +12,25 @@ FindIt is developed using **HTML5, CSS3, Bootstrap 5.3.3, JavaScript, and Supaba
 
 1. [About the Project](#-about-the-project)
 2. [Project Objectives](#-project-objectives)
-3. [Features](#-features)
-4. [Application Screens and Functionalities](#-application-screens-and-functionalities)
-5. [Application Workflow](#-application-workflow)
-6. [Soft Deletion](#-soft-deletion)
-7. [Claim Management Workflow](#-claim-management-workflow)
-8. [Technologies Used](#-technologies-used)
-9. [Application Architecture](#-application-architecture)
-10. [Database Design](#-database-design)
-11. [Project Structure](#-project-structure)
-12. [Getting Started](#-getting-started)
-13. [Supabase Configuration](#-supabase-configuration)
-14. [Authentication and Security](#-authentication-and-security)
-15. [Testing](#-testing)
-16. [Current Limitations](#-current-limitations)
-17. [Future Enhancements](#-future-enhancements)
-18. [Learning Outcomes](#-learning-outcomes)
-19. [Author](#-author)
-20. [License](#-license)
+3. Application Flow Screenshots
+4. [Features](#-features)
+5. [Application Screens and Functionalities](#-application-screens-and-functionalities)
+6. [Application Workflow](#-application-workflow)
+7. [Soft Deletion](#-soft-deletion)
+8. [Claim Management Workflow](#-claim-management-workflow)
+9. [Technologies Used](#-technologies-used)
+10. [Application Architecture](#-application-architecture)
+11. [Database Design](#-database-design)
+12. [Project Structure](#-project-structure)
+13. [Getting Started](#-getting-started)
+14. [Supabase Configuration](#-supabase-configuration)
+15. [Authentication and Security](#-authentication-and-security)
+16. [Testing](#-testing)
+17. [Current Limitations](#-current-limitations)
+18. [Future Enhancements](#-future-enhancements)
+19. [Learning Outcomes](#-learning-outcomes)
+20. [Author](#-author)
+21. [License](#-license)
 
 ---
 
@@ -70,6 +71,83 @@ The primary objectives of FindIt are:
 - Apply Git and GitHub for project version control.
 
 ---
+## Application Flow Screenshots
+
+### 1. Sign Up and Sign In
+
+#### Sign Up Page
+![Sign Up Page](screenshots/signup-page.png)
+
+#### Sign In Page
+![Sign In Page](screenshots/signin-page.png)
+
+#### Sign In Failed
+![Sign In Failed](screenshots/signin-failed.png)
+
+#### Sign In Success
+![Sign In Success](screenshots/signin-success.png)
+
+### 2. Dashboard
+
+#### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 3. Reporting an Item
+
+#### Report Form
+![Report Form](screenshots/report-form.png)
+
+#### Empty Field Validation
+![Empty Field Validation](screenshots/report-form-empty-fields.png)
+
+#### Filled Report Form
+![Filled Report Form](screenshots/report-form-entered-values.png)
+
+#### Report Confirmation
+![Report Confirmation](screenshots/item-reported-confirmation.png)
+
+#### Updated Dashboard
+![Updated Dashboard](screenshots/dashboard-updated.png)
+
+### 4. Browsing and Searching Items
+
+#### Browse Items Page
+![Browse Items Page](screenshots/browse-items-page.png)
+
+#### Search by Item Name
+![Search by Item Name](screenshots/browse-by-itemname.png)
+
+#### Filter by Lost Items
+![Filter by Lost Items](screenshots/browse-by-lost-items.png)
+
+#### Filter by Found Items
+![Filter by Found Items](screenshots/browse-by-found-items.png)
+
+### 5. Claim Requests
+
+#### Another User's View
+![Another User's View](screenshots/other-user-pov.png)
+
+#### No Claim Requests
+![No Claim Requests](screenshots/empty-claim-request.png)
+
+#### Sample Claim Request
+![Sample Claim Request](screenshots/sample-claim-request.png)
+
+#### Accepting a Claim
+![Accepting a Claim](screenshots/accept-claim-request.png)
+
+#### Finder's Email After Approval
+![Finder's Email After Approval](screenshots/finder-emailid-claim-approval.png)
+
+### 6. Managing Reports
+
+#### My Reports Page
+![My Reports Page](screenshots/my-reports-page.png)
+
+#### Soft Delete Item
+![Soft Delete Item](screenshots/soft-delete-item.png)
+
 
 ## ✨ Features
 

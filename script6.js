@@ -219,29 +219,21 @@ async function createClaim(){
 
             if (item.status=='Accepted'){
                 finderemail.textContent=emailID;
-                
+                finderemail.style.color='#07f723';
             }
             else{
                 finderemail.textContent='Not Provided yet';
+                finderemail.style.color='#f90606';
             }
             
             finderemail.style.fontSize='20px';
             finderemail.style.fontWeight='400';
-            finderemail.style.color='#1c1a4a';
             finderemail.style.marginTop='8px';
             
             email.appendChild(finderemailtext);
             email.appendChild(finderemail);
 
             let maildiv=document.createElement('div');
-
-            let mailtobtn=document.createElement('button');
-            mailtobtn.textContent='Send Email';
-            mailtobtn.style.fontSize='16px';
-            mailtobtn.classList.add('btn','btn-warning');
-            mailtobtn.style.color='#1c1a4a';
-
-            maildiv.appendChild(mailtobtn);
 
             emailblock.appendChild(email);
             emailblock.appendChild(maildiv);
@@ -253,46 +245,16 @@ async function createClaim(){
             advice.style.fontWeight='400';
             advice.style.marginTop='10px';
 
-
-
             body.appendChild(emailblock);
             body.appendChild(advice);
 
-            let footer=document.createElement('div');
-            footer.classList.add('card-footer');
-            footer.style.backgroundColor='#ffffff';
-            
-
-            let returnbtn=document.createElement('button');
-            returnbtn.classList.add('btn','btn-success');
-            returnbtn.textContent='Mark as Returned';
-            returnbtn.style.fontSize='16px';
-            returnbtn.style.marginTop='12px';
-
-
-            let returntext=document.createElement('p');
-            returntext.textContent='Click only after you have the item back. This closes the report and removes it from public listings.';
-            returntext.style.fontSize='14px';
-            returntext.style.color='#4b4f6b';
-            returntext.style.fontWeight='400';
-            returntext.style.marginTop='10px';
-
-            footer.appendChild(returnbtn);
-            footer.appendChild(returntext);
-
             card.appendChild(header);
             card.appendChild(body);
-            card.appendChild(footer);
+            
 
             column.appendChild(card);
 
             myclaims.appendChild(column);
-
-            mailtobtn.addEventListener("click",function(){
-                if(emailID!=''){
-                    window.location.href='mailto:'+emailID;
-                }
-            })
         }
     }
 

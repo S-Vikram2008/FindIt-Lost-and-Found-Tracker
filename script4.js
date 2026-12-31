@@ -134,7 +134,8 @@ async function fetchItems() {
 
         const { data, error } = await supabaseclient
             .from('items')
-            .select('id,item_name,item_type,location,created_at,image_path,username')
+            .select('id,item_name,item_type,location,created_at,image_path,username,user_id')
+            .eq('is_deleted',false)
             .order('created_at', { ascending: false });
 
         if (error) {
@@ -152,7 +153,8 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('id,item_name,item_type,location,created_at,image_path,username')
+                .select('id,item_name,item_type,location,created_at,image_path,username,user_id')
+                .eq('is_deleted',false)
                 .eq('item_type', itemtype.toUpperCase());
 
             if (error) {
@@ -168,7 +170,8 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('id,item_name,item_type,location,created_at,image_path,username')
+                .select('id,item_name,item_type,location,created_at,image_path,username,user_id')
+                .eq('is_deleted',false)
                 .ilike('item_name', '%' + itemname + '%');
 
             if (error) {
@@ -184,7 +187,8 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('id,item_name,item_type,location,created_at,image_path,username')
+                .select('id,item_name,item_type,location,created_at,image_path,username,user_id')
+                .eq('is_deleted',false)
                 .ilike('item_name', '%' + itemname + '%')
                 .eq('item_type', itemtype.toUpperCase());
 
@@ -199,10 +203,25 @@ async function fetchItems() {
     }
 }
 
+async function DeleteChange(item_id){
+    let user_id=await getUserID();
+    const {data,error}=await supabaseclient.from('items').update({is_deleted:true}).eq('id',item_id).eq('user_id', user_id)
+        .eq('is_deleted', false);
+
+    if (error){
+        alertmodal("Cannot delete item right now. Please try again later",'❌');
+    }
+    else{
+        alertmodal("Deleted the card successfully ...",'✅');
+        await displayItems();
+    }
+}
+
 
 async function displayItems(){
 
     let items = await fetchItems();
+    let ID=await getUserID();
 
     itemcount.textContent = items.length;
 
@@ -292,6 +311,25 @@ async function displayItems(){
             viewbtn.style.color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
+            let deleteBtn = document.createElement('button');
+
+            deleteBtn.textContent = 'Delete Item';
+            deleteBtn.classList.add('btn','btn-danger','btn-sm');
+            
+
+            if (item.user_id ===ID) {
+                
+                deleteBtn.hidden = false;
+            } 
+            else {
+                deleteBtn.hidden = true;
+            }
+
+
+            deleteBtn.addEventListener("click",async function(){
+                await DeleteChange(item.id);
+            })
+
             let postedby = document.createElement('p');
 
             postedby.textContent = 'Posted by: ' + item.username;
@@ -304,6 +342,7 @@ async function displayItems(){
             card.appendChild(cardtitle);
             card.append(locationanddate);
             card.appendChild(viewbtn);
+            card.appendChild(deleteBtn);
             card.appendChild(postedby);
 
             column.appendChild(card);

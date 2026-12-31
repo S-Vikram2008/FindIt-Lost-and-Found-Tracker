@@ -32,7 +32,7 @@ async function getCardStats(){
     let lost=0;
     let found=0;
 
-    const {data,error}=await supabaseclient.from('items').select('*');
+    const {data,error}=await supabaseclient.from('items').select('*').eq('is_deleted', false);
     if (error){
         alertmodal("Cannot fetch Card Stats right now . Please try again later ... ",'❌');
         return;
@@ -147,12 +147,29 @@ function alertmodal(alertmsg, symbol) {
 
 }
 
+async function DeleteChange(item_id){
+    let user_id=await getUserID();
+    const {data,error}=await supabaseclient.from('items').update({is_deleted:true}).eq('id',item_id).eq('user_id', user_id)
+        .eq('is_deleted', false);
+
+    if (error){
+        alertmodal("Cannot delete item right now. Please try again later",'❌');
+    }
+    else {
+        await displayItems();
+        await getCardStats();
+
+        alertmodal("Deleted the card successfully ...",'✅');
+    }
+}
+
 
 async function fetchItems() {
 
     const { data, error } = await supabaseclient.from('items')
-        .select('id,item_name,item_type,location,created_at,image_path,username')
+        .select('id,item_name,item_type,location,created_at,image_path,username,user_id')
         .order('created_at', { ascending: false })
+        .eq('is_deleted', false)
         .limit(4);
 
     if (error) {
@@ -168,6 +185,8 @@ async function fetchItems() {
 async function displayItems() {
 
     let items = await fetchItems();
+    let ID=await getUserID();
+
     results.innerHTML = '';
 
     if (items.length != 0) {
@@ -253,6 +272,25 @@ async function displayItems() {
             viewbtn.style.color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
+            let deleteBtn = document.createElement('button');
+
+            deleteBtn.textContent = 'Delete Item';
+            deleteBtn.classList.add('btn','btn-danger','btn-sm');
+            
+
+            if (item.user_id ===ID) {
+                
+                deleteBtn.hidden = false;
+            } 
+            else {
+                deleteBtn.hidden = true;
+            }
+
+
+            deleteBtn.addEventListener("click",async function(){
+                await DeleteChange(item.id);
+            })
+
             let postedby = document.createElement('p');
 
             postedby.textContent = 'Posted by: ' + item.username;
@@ -304,6 +342,7 @@ async function displayItems() {
             card.appendChild(cardtitle);
             card.append(locationanddate);
             card.appendChild(viewbtn);
+            card.appendChild(deleteBtn);
             card.appendChild(postedby);
 
             column.appendChild(card);
@@ -585,7 +624,7 @@ async function getClaimDetails(){
     let recipient_id;
     let itemname;
 
-    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',user_id).single();
+    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',user_id).eq('is_deleted',false).single();
     if (error)
     {
         alertmodal("Cannot fetch Details. Please try again by logging out and login in again ... ",'❌');

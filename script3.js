@@ -448,7 +448,7 @@ reportbtn.addEventListener("click", async function(){
         category.classList.remove('border-danger');
     }
 
-    if (location.value.trim()==''){
+    if (itemlocation.value.trim()==''){
         itemlocation.classList.add('border-danger');
         valid=false;
     }

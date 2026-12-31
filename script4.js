@@ -221,8 +221,8 @@ async function displayItems(){
             cardimgdiv.classList.add('card-img-top');
 
             let cardimg=document.createElement('img');
-            cardimg.setAttribute('width','330px');
-            cardimg.setAttribute('height','300px');
+            cardimg.setAttribute('width','330');
+            cardimg.setAttribute('height','300');
 
 
             cardimgdiv.appendChild(cardimg);
@@ -393,7 +393,7 @@ logout.addEventListener("click", async function () {
     window.location.href = 'signin.html';
 });
 
-function validateClaim(){
+function validateClaim(description){
     if (description.value.trim()==''){
         description.classList.add('border-danger');
         return false;
@@ -404,7 +404,8 @@ function validateClaim(){
     }
 }
 
-async function InsertClaim(item_id, user_id, proof, recipient_id,username,itemname) {
+async function InsertClaim(item_id, user_id, proof, recipient_id, username, itemname) {
+
 
     const { data, error } = await supabaseclient
         .from('claims')
@@ -413,20 +414,18 @@ async function InsertClaim(item_id, user_id, proof, recipient_id,username,itemna
             user_id: user_id,
             description: proof,
             recipient_id: recipient_id,
-            username:username,
-            item_name:itemname
+            username: username,
+            item_name: itemname
         });
 
     if (error) {
         alertmodal(error.message, '❌');
         return false;
     }
-    else{
-        return true;
-    }
 
-    
+    return true;
 }
+
 
 async function getClaimDetails(){
     let user_id=await getUserID();
@@ -493,7 +492,7 @@ cancelbtn.addEventListener("click",function(){
 })
 
 submitclaim.addEventListener("click",async function(){
-    let validity=validateClaim();
+    let validity=validateClaim(description);
     if (validity)
     {
         let details=await getClaimDetails();
@@ -508,10 +507,6 @@ submitclaim.addEventListener("click",async function(){
                 await displayItems();
                 
             }
-            else{
-                alertmodal("Failed to send Claim Request ... ",'❌');
-            }
-
             claimform.reset();
             description.classList.remove('border-danger');
             modal.hide();

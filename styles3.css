@@ -3,6 +3,8 @@ body {
     background-color: #eef2ff;
 }
 
+/* Navbar */
+
 .dashboard-navbar {
     background: linear-gradient(160deg, #0a58ca, #5a32a3);
 }
@@ -25,6 +27,8 @@ body {
     font-size: 14px;
     cursor: pointer;
 }
+
+/* Dashboard Hero */
 
 .dashboard-hero {
     background: linear-gradient(120deg, #312e81, #7c3aed);
@@ -59,8 +63,56 @@ body {
     font-size: 15px;
     background-color: #ffd166;
     color: #1c1a4a;
-
 }
+
+/* Statistics Cards */
+
+.stat-cards {
+    border-radius: 14px;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stat-cards:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.stat-title {
+    font-size: 16px;
+    color: #4b4f6b;
+    font-weight: 700;
+}
+
+#total-cards,
+#lost-cards,
+#found-cards {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1c1a4a;
+}
+
+#total-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #4a32a8;
+}
+
+#lost-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #b42332;
+}
+
+#found-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #146c43;
+}
+
+/* Recent Items */
 
 .dashboard-section-title {
     font-family: Inter;
@@ -73,6 +125,8 @@ body {
     font-size: 18px;
     font-weight: 700;
 }
+
+/* Report Modal */
 
 .report-modal-header {
     background: linear-gradient(160deg, #0a58ca, #5a32a3);
@@ -141,44 +195,70 @@ body {
     border: 1px solid #c5c9dc;
 }
 
-#stat-cards{
-    border-radius: 14px;
-    font-family: Georgia, 'Times New Roman', serif;
+/* Claim Modal */
+
+.claim-dialog {
+    max-width: 960px;
+    width: 100%;
 }
 
-#stat-cards:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+.claim-modal-header {
+    background: linear-gradient(120deg, #312e81, #7c3aed);
 }
 
-#stat-title{
+.claim-modal-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.claim-item-type {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.claim-item-name {
+    font-weight: 700;
+    font-size: 20px;
+    color: #111;
+}
+
+.claim-location-label {
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 15px;
+    font-weight: 400;
+    border-radius: 10px;
+    padding: 7px;
+}
+
+.claim-heading {
+    color: #be123c;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.claim-description-text {
+    font-size: 17px;
+    color: #555;
+    font-weight: 400;
+}
+
+.claim-textarea {
+    border: 2px solid #a5b4fc;
+    border-radius: 10px;
     font-size: 16px;
-    color: #4b4f6b;
-    font-weight: 700;
+    background-color: #f5f7ff;
 }
 
-#total-cards,#lost-cards,#found-cards{
-    font-size: 30px;
-    font-weight: 700;
-    color: #1c1a4a;
+.claim-cancel-button {
+    background-color: #e0e7ff;
+    color: #3730a3;
+    font-size: 15px;
 }
 
-#total-icon{
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    color: #4a32a8;
-}
-
-#lost-icon{
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    color: #b42332;
-}
-#found-icon{
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    color: #146c43;
+.claim-submit-button {
+    background-color: #15803d;
+    color: floralwhite;
+    font-size: 15px;
 }

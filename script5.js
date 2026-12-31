@@ -200,6 +200,14 @@ function createClaim(username,itemname,description,claimID,status)
 
             cardfooter.classList.remove('text-end');
             cardfooter.appendChild(approval);
+            
+
+
+
+
+
+
+
         }
 
         

@@ -20,20 +20,11 @@ async function getUserID() {
 
     if (data.user) {
         return data.user.id;
-        return null;
     }
     else {
         window.location.href = 'signin.html';
+        return null;
     }
-}
-
-async function getUserName(id){
-    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',id).maybeSingle();
-
-    if (data){
-        return data.username;
-    }
-    console.log(data);
 }
 
 async function getCardStats(){
@@ -42,7 +33,14 @@ async function getCardStats(){
     let found=0;
 
     const {data,error}=await supabaseclient.from('items').select('*');
-    totalCards.textContent=data.length;
+    if (error){
+        alertmodal("Cannot fetch Card Stats right now . Please try again later ... ",'❌');
+        return;
+    }
+    else{
+        totalCards.textContent=data.length;
+    }
+    
 
     for (const item of data){
         if (item.item_type=='LOST'){
@@ -67,7 +65,16 @@ window.addEventListener("load",async function(){
 
 })
 
-
+async function getUserName(id){
+    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',id).maybeSingle();
+    if (error){
+        alertmodal("Cannot fetch Username right now ...",'❌');
+        return '';
+    }
+    else{
+        return data.username;
+    }
+}
 
 
 
@@ -144,7 +151,7 @@ function alertmodal(alertmsg, symbol) {
 async function fetchItems() {
 
     const { data, error } = await supabaseclient.from('items')
-        .select('id,item_name,item_type,location,created_at,image_path')
+        .select('id,item_name,item_type,location,created_at,image_path,username')
         .order('created_at', { ascending: false })
         .limit(4);
 
@@ -246,6 +253,15 @@ async function displayItems() {
             viewbtn.style.color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
+            let postedby = document.createElement('p');
+
+            postedby.textContent = 'Posted by: ' + item.username;
+            postedby.style.fontSize = '13px';
+            postedby.style.color = '#64748b';
+            postedby.classList.add('mt-2');
+
+            
+
             viewbtn.addEventListener("click",function(){
 
                 item_id = item.id;
@@ -288,6 +304,7 @@ async function displayItems() {
             card.appendChild(cardtitle);
             card.append(locationanddate);
             card.appendChild(viewbtn);
+            card.appendChild(postedby);
 
             column.appendChild(card);
 
@@ -354,7 +371,7 @@ cancelbtn.addEventListener("click", function (){
 });
 
 
-async function insertRecords(itemName, Category, Description, locate, itemType,imageurl) {
+async function insertRecords(itemName, Category, Description, locate, itemType,imageurl,username) {
 
     let userid = await getUserID();
 
@@ -367,7 +384,8 @@ async function insertRecords(itemName, Category, Description, locate, itemType,i
             item_type: itemType.toUpperCase(),
             category: Category.toUpperCase(),
             location: locate.toUpperCase(),
-            image_path:imageurl
+            image_path:imageurl,
+            username:username
         });
 
         if (error) {
@@ -414,60 +432,60 @@ async function generateurl(imageurl){
 }
 
 
-reportbtn.addEventListener("click", async function(){
+reportbtn.addEventListener("click", async function () {
+    let valid = true;
 
-    let valid=true;
-
-    let imagedata=document.getElementById('imgdata');
-    let file=imagedata.files[0];
-
-    let imageurl=null;
-
-    if (file){
-        imageurl=await cleanimage(file.name);
-        let uploaded=await uploadimage(imageurl,file);
-        if (!uploaded)
-        {
-            return;
-        }
-    }
-
-    if (itemname.value.trim()==''){
+    if (itemname.value.trim() == '') {
         itemname.classList.add('border-danger');
-        valid=false;
+        valid = false;
     }
-    else{
+    else {
         itemname.classList.remove('border-danger');
     }
 
-    if (category.value.trim()==''){
+    if (category.value.trim() == '') {
         category.classList.add('border-danger');
-        valid=false;
+        valid = false;
     }
-    else{
+    else {
         category.classList.remove('border-danger');
     }
 
-    if (itemlocation.value.trim()==''){
+    if (itemlocation.value.trim() == '') {
         itemlocation.classList.add('border-danger');
-        valid=false;
+        valid = false;
     }
-    else{
+    else {
         itemlocation.classList.remove('border-danger');
     }
 
-    if (Description.value.trim()==''){
+    if (Description.value.trim() == '') {
         Description.classList.add('border-danger');
-        valid=false;
+        valid = false;
     }
-    else{
+    else {
         Description.classList.remove('border-danger');
     }
 
-    if (valid){
-        validateReport(itemname, category, Description, itemlocation,imageurl);
+    if (!valid) {
+        return;
     }
 
+    let id = await getUserID();
+
+    let username = await getUserName(id);
+
+    let imagedata = document.getElementById('imgdata');
+    let file = imagedata.files[0];
+
+    let imageurl = null;
+
+    if (file) {
+        imageurl = await cleanimage(file.name);
+        let uploaded = await uploadimage(imageurl, file);
+    }
+
+    validateReport(itemname, category, Description, itemlocation, imageurl, username);
 });
 
 
@@ -505,7 +523,7 @@ lostbtn.addEventListener("click", function () {
 });
 
 
-function validateReport(itemname,category, description, Location,imageurl) {
+function validateReport(itemname,category, description, Location,imageurl,username) {
 
     let itemName = itemname.value;
     let Category = category.value;
@@ -521,7 +539,7 @@ function validateReport(itemname,category, description, Location,imageurl) {
     }
 
     if (itemName.trim() != '' && Category.trim() != '' && Description.trim() != '' && locate.trim() != '') {
-        insertRecords(itemName, Category, Description,locate, itemType,imageurl);
+        insertRecords(itemName, Category, Description,locate, itemType,imageurl,username);
     }
 }
 

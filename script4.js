@@ -134,7 +134,7 @@ async function fetchItems() {
 
         const { data, error } = await supabaseclient
             .from('items')
-            .select('id,item_name,item_type,location,created_at,image_path')
+            .select('id,item_name,item_type,location,created_at,image_path,username')
             .order('created_at', { ascending: false });
 
         if (error) {
@@ -152,7 +152,7 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('id,item_name,item_type,location,created_at,image_path')
+                .select('id,item_name,item_type,location,created_at,image_path,username')
                 .eq('item_type', itemtype.toUpperCase());
 
             if (error) {
@@ -168,7 +168,7 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('id,item_name,item_type,location,created_at,image_path')
+                .select('id,item_name,item_type,location,created_at,image_path,username')
                 .ilike('item_name', '%' + itemname + '%');
 
             if (error) {
@@ -184,7 +184,7 @@ async function fetchItems() {
 
             const { data, error } = await supabaseclient
                 .from('items')
-                .select('id,item_name,item_type,location,created_at,image_path')
+                .select('id,item_name,item_type,location,created_at,image_path,username')
                 .ilike('item_name', '%' + itemname + '%')
                 .eq('item_type', itemtype.toUpperCase());
 
@@ -292,11 +292,19 @@ async function displayItems(){
             viewbtn.style.color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
+            let postedby = document.createElement('p');
+
+            postedby.textContent = 'Posted by: ' + item.username;
+            postedby.style.fontSize = '13px';
+            postedby.style.color = '#64748b';
+            postedby.classList.add('mt-2');
+
             card.appendChild(badge);
             card.appendChild(cardimgdiv);
             card.appendChild(cardtitle);
             card.append(locationanddate);
             card.appendChild(viewbtn);
+            card.appendChild(postedby);
 
             column.appendChild(card);
 

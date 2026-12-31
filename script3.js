@@ -20,14 +20,57 @@ async function getUserID() {
 
     if (data.user) {
         return data.user.id;
+        return null;
     }
     else {
         window.location.href = 'signin.html';
     }
 }
 
+async function getUserName(id){
+    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',id).maybeSingle();
 
-getUserID();
+    if (data){
+        return data.username;
+    }
+    console.log(data);
+}
+
+async function getCardStats(){
+
+    let lost=0;
+    let found=0;
+
+    const {data,error}=await supabaseclient.from('items').select('*');
+    totalCards.textContent=data.length;
+
+    for (const item of data){
+        if (item.item_type=='LOST'){
+            lost+=1;
+        }
+        else{
+            found+=1;
+        }
+    }
+
+    lostCards.textContent=lost;
+    foundCards.textContent=found;
+}
+
+
+window.addEventListener("load",async function(){
+
+    await getCardStats()
+    let user=document.getElementById('user');
+    let id=await getUserID();
+    user.textContent=await getUserName(id);
+
+})
+
+
+
+
+
 
 
 function alertmodal(alertmsg, symbol) {
@@ -101,7 +144,7 @@ function alertmodal(alertmsg, symbol) {
 async function fetchItems() {
 
     const { data, error } = await supabaseclient.from('items')
-        .select('item_name,item_type,location,created_at,image_path')
+        .select('id,item_name,item_type,location,created_at,image_path')
         .order('created_at', { ascending: false })
         .limit(4);
 
@@ -119,8 +162,6 @@ async function displayItems() {
 
     let items = await fetchItems();
     results.innerHTML = '';
-
-    totalCards.textContent=items.length;
 
     if (items.length != 0) {
 
@@ -152,12 +193,12 @@ async function displayItems() {
             let badge = document.createElement('div');
 
             if (item.item_type === 'LOST') {
-                lostCards.textContent=Number(lostCards.textContent)+1;
+                
                 badge.classList.add('badge', 'rounded-pill', 'w-25', 'mb-3', 'text-white');
                 badge.style.backgroundColor = '#dc3545';
             }
             else if (item.item_type === 'FOUND') {
-                foundCards.textContent=Number(foundCards.textContent)+1;
+                
                 badge.classList.add('badge', 'rounded-pill', 'w-25', 'mb-3', 'text-white');
                 badge.style.backgroundColor = '#198754';
             }
@@ -198,16 +239,16 @@ async function displayItems() {
             viewbtn.classList.add('btn', 'w-100', 'rounded');
 
             viewbtn.textContent = 'Claim';
-            viewbtn.id='claimbtn';
             viewbtn.style.fontFamily = 'Inter';
             viewbtn.style.fontWeight = '600';
             viewbtn.style.fontSize = '13px';
             viewbtn.style.backgroundColor = '#ffe08a';
-            viewbtn.style.Color = '#7a5600';
+            viewbtn.style.color = '#7a5600';
             viewbtn.style.borderColor = '#f5b301';
 
             viewbtn.addEventListener("click",function(){
 
+                item_id = item.id;
                 badgeModal.textContent=badge.textContent;
                 ds1.textContent=badge.textContent.toLowerCase();
                 ds2.textContent=badge.textContent.toLowerCase();
@@ -292,8 +333,22 @@ logout.addEventListener("click", async function () {
 
 let cancelbtn = document.getElementById('cancelbtn');
 let reportbtn = document.getElementById('reportbtn');
+reportbtn.classList.add('bg-warning');
+
+let itemname = document.getElementById('itemname');
+let category = document.getElementById('category');
+let itemlocation = document.getElementById('location');
+let Description = document.getElementById('description');
+
+
 
 cancelbtn.addEventListener("click", function (){
+
+    itemname.classList.remove('border-danger');
+    category.classList.remove('border-danger');
+    itemlocation.classList.remove('border-danger');
+    Description.classList.remove('border-danger');
+
     reportform.reset();
     bootstrap.Modal.getOrCreateInstance(reportmodel).hide();
 });
@@ -323,6 +378,7 @@ async function insertRecords(itemName, Category, Description, locate, itemType,i
             bootstrap.Modal.getOrCreateInstance(reportmodel).hide();
             alertmodal("Item Reported Successfully ", '✅');
             loadItems();
+            await getCardStats();
         }
 
     }
@@ -360,10 +416,7 @@ async function generateurl(imageurl){
 
 reportbtn.addEventListener("click", async function(){
 
-    let itemname = document.getElementById('itemname');
-    let category = document.getElementById('category');
-    let location = document.getElementById('location');
-    let description = document.getElementById('description');
+    let valid=true;
 
     let imagedata=document.getElementById('imgdata');
     let file=imagedata.files[0];
@@ -377,12 +430,44 @@ reportbtn.addEventListener("click", async function(){
         {
             return;
         }
-        
-      
     }
 
+    if (itemname.value.trim()==''){
+        itemname.classList.add('border-danger');
+        valid=false;
+    }
+    else{
+        itemname.classList.remove('border-danger');
+    }
 
-     validateReport(itemname, category, description, location,imageurl);
+    if (category.value.trim()==''){
+        category.classList.add('border-danger');
+        valid=false;
+    }
+    else{
+        category.classList.remove('border-danger');
+    }
+
+    if (location.value.trim()==''){
+        itemlocation.classList.add('border-danger');
+        valid=false;
+    }
+    else{
+        itemlocation.classList.remove('border-danger');
+    }
+
+    if (Description.value.trim()==''){
+        Description.classList.add('border-danger');
+        valid=false;
+    }
+    else{
+        Description.classList.remove('border-danger');
+    }
+
+    if (valid){
+        validateReport(itemname, category, Description, itemlocation,imageurl);
+    }
+
 });
 
 
@@ -440,6 +525,81 @@ function validateReport(itemname,category, description, Location,imageurl) {
     }
 }
 
+
+function validateClaim(description){
+    if (description.value.trim()==''){
+        description.classList.add('border-danger');
+        return false;
+    }
+    else{
+        description.classList.remove('border-danger');
+        return true;
+    }
+}
+
+async function InsertClaim(item_id, user_id, proof, recipient_id, username, itemname) {
+
+
+    const { data, error } = await supabaseclient
+        .from('claims')
+        .insert({
+            item_id: item_id,
+            user_id: user_id,
+            description: proof,
+            recipient_id: recipient_id,
+            username: username,
+            item_name: itemname
+        });
+
+    if (error) {
+        alertmodal(error.message, '❌');
+        return false;
+    }
+
+    return true;
+}
+
+
+async function getClaimDetails(){
+    let user_id=await getUserID();
+    let proof=description.value.trim();
+    let username;
+    let recipient_id;
+    let itemname;
+
+    const {data,error}=await supabaseclient.from('users').select('username').eq('user_id',user_id).single();
+    if (error)
+    {
+        alertmodal("Cannot fetch Details. Please try again by logging out and login in again ... ",'❌');
+        return null;
+    }
+    else
+    {
+        username=data.username;
+    }
+
+    const {data:newdata,error:newerror}=await supabaseclient.from('items').select('user_id,item_name').eq('id',item_id).single();
+    if (newerror)
+    {
+        alertmodal("Cannot fetch Details of the founder. Please try again later ... ",'❌');
+        return null;
+    }
+    else{
+        recipient_id=newdata.user_id;
+        itemname=newdata.item_name;
+    }
+
+    if (user_id === recipient_id)
+    {
+        alertmodal("You cannot claim your own reported item.",'❌');
+        return null;
+    }
+
+    return {item_id,user_id,proof,recipient_id,username,itemname};
+
+}
+
+
 const claimModal = document.getElementById('claim-modal');
 let badgeModal=document.getElementById('item-type');
 let itemName=document.getElementById('item-name');
@@ -450,19 +610,48 @@ let cancelBtn=document.getElementById('cancelBtn');
 let claimform=document.getElementById('claim-form');
 let submitclaim=document.getElementById('submitclaim');
 
+let description=document.getElementById('claim-description');
+let item_id;
+
 let ds1=document.getElementById('ds1');
 let ds2=document.getElementById('ds2');
 
 cancelBtn.addEventListener("click",function(){
+    description.classList.remove('border-danger');
     modal.hide();
     claimform.reset();
 })
 
-submitclaim.addEventListener("click",function(){
-    modal.hide();
-    alertmodal("Claim Request Sent Successfully and is under review ...",'✅');
+submitclaim.addEventListener("click",async function(){
+    let validity=validateClaim(description);
+    if (validity)
+    {
+        let details=await getClaimDetails();
 
+        if (details)
+        {
+            let result=await InsertClaim(details.item_id,details.user_id,details.proof,details.recipient_id,details.username,details.itemname);
+
+            if (result)
+            {
+                alertmodal("Claim Request Sent Successfully and is under review ...",'✅');
+                await displayItems();
+                
+            }
+            claimform.reset();
+            description.classList.remove('border-danger');
+            modal.hide();
+            
+        }
+        else
+        {
+            return;
+        }
+        
+    }
 })
+
+
 
 
 
